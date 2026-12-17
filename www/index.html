@@ -1986,9 +1986,108 @@ render();
     for(var k2 of ["title", "play"]){ var a = bgm.web[k2]; if(a){ try{ a.pause(); }catch(e){} } }
     bgm.cur = null; bgmSync();
   }
-  function bgmStopOne(id){
+    /* ==== Native BGM state machine (2026-12-17; golf commit ff5d48f,
+     Android device report: music "cuts out and overlaps") ====
+     The 2026-12-14 "Android shell fix" (loop() then play()) was itself
+     wrong, per the shipped @capacitor-community/native-audio 8.0.0
+     Android source: (1) loop() is only setLooping(true) and the play()
+     after it runs invokePlay(time,false), clearing looping again -- the
+     track played once, then silence. (2) resume() is start() PLUS an
+     undeduped resumeList.add() that stop() never removes, so
+     handleOnResume (ad / background return) started every accumulated
+     track together. (3) stop() is a no-op while play()'s async seek is
+     pending, so a fast switch left the old track sounding.
+     Every BGM loop/play/resume/pause/stop from this bridge now goes
+     through __nbgmDispatch instead of the plugin directly:
+     plugin.resume() is NEVER called (a resume request is an isPlaying
+     measurement, restarting only if genuinely silent); on Android the
+     start is play() awaited THEN loop() (looping set after invokePlay
+     cleared it; Android loop() never resolves, so it is not awaited),
+     on iOS loop() alone as before. Transitions run on one serial queue
+     with a generation token and always address ALL BGM assets, never
+     just the remembered current one. 600ms after each transition the
+     real players are verified (isPlaying): a stray is stopped, a silent
+     current track is re-driven at most twice. A tap (throttled) and a
+     return to the foreground run the same measured self-heal.
+     One-shots (fanfare / SE) are not in the BGM id list and pass through
+     untouched, as does setVolume. */
+  var __nbgmFix = { q: Promise.resolve(), gen: 0, desired: null, startedAt: 0, healAt: 0 };
+  function __nbgmPlugin() { try { return bgm.plugin; } catch (e) { return null; } }
+  function __nbgmIds() { return [BGM_TRACKS.title.id, BGM_TRACKS.play.id]; }
+  function __nbgmAndroid() { try { return !!(window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform() === "android"); } catch (e) { return false; } }
+  function __nbgmEnqueue(fn) { __nbgmFix.q = __nbgmFix.q.then(fn, fn); return __nbgmFix.q; }
+  async function __nbgmRaw(method, id) { var p = __nbgmPlugin(); if (!p) return null; try { return await p[method]({ assetId: id }); } catch (e) { return null; } }
+  function __nbgmLoopRaw(id) { var p = __nbgmPlugin(); if (!p) return; try { var r = p.loop({ assetId: id }); if (r && r.catch) r.catch(function () {}); } catch (e) {} }
+  async function __nbgmIsPlaying(id) { var r = await __nbgmRaw("isPlaying", id); return !!(r && r.isPlaying); }
+  async function __nbgmStopOthers(keep) { for (var i = 0; i < __nbgmIds().length; i++) { var id = __nbgmIds()[i]; if (id !== keep && await __nbgmIsPlaying(id)) await __nbgmRaw("stop", id); } }
+  async function __nbgmStartNow(id) {
+    var ids = __nbgmIds();
+    for (var i = 0; i < ids.length; i++) await __nbgmRaw("stop", ids[i]);
+    if (__nbgmAndroid()) { await __nbgmRaw("play", id); __nbgmLoopRaw(id); }
+    else __nbgmLoopRaw(id);
+    __nbgmFix.startedAt = Date.now();
+  }
+  function __nbgmVerify(gen, tries) {
+    setTimeout(function () {
+      if (gen !== __nbgmFix.gen) return;
+      __nbgmEnqueue(async function () {
+        if (gen !== __nbgmFix.gen) return;
+        if (!__nbgmFix.desired || document.hidden) { await __nbgmStopOthers(null); return; }
+        await __nbgmStopOthers(__nbgmFix.desired);
+        if (gen !== __nbgmFix.gen) return;
+        if (!await __nbgmIsPlaying(__nbgmFix.desired) && tries < 2 && gen === __nbgmFix.gen && !document.hidden) {
+          await __nbgmStartNow(__nbgmFix.desired); __nbgmVerify(gen, tries + 1);
+        }
+      });
+    }, 600);
+  }
+  function __nbgmHeal(force) {
+    var now = Date.now();
+    if (!force && now - __nbgmFix.healAt < 800) return;
+    __nbgmFix.healAt = now;
+    var gen = __nbgmFix.gen, id = __nbgmFix.desired;
+    if (!id || document.hidden || !__nbgmPlugin()) return;
+    __nbgmEnqueue(async function () {
+      if (gen !== __nbgmFix.gen || __nbgmFix.desired !== id || document.hidden) return;
+      await __nbgmStopOthers(id);
+      if (Date.now() - __nbgmFix.startedAt < 1200) return;
+      if (await __nbgmIsPlaying(id)) return;
+      if (gen === __nbgmFix.gen && __nbgmFix.desired === id && !document.hidden) { await __nbgmStartNow(id); __nbgmVerify(gen, 0); }
+    });
+  }
+  function __nbgmDispatch(method, id) {
+    if (!id || __nbgmIds().indexOf(id) < 0) return false;
+    if (method === "loop") {
+      var gen = ++__nbgmFix.gen; __nbgmFix.desired = id; __nbgmFix.startedAt = Date.now();
+      __nbgmEnqueue(async function () { if (gen !== __nbgmFix.gen) return; await __nbgmStartNow(id); if (gen === __nbgmFix.gen) __nbgmVerify(gen, 0); });
+      return true;
+    }
+    if (method === "play") {
+      /* A BGM play() here was only ever the old shell fix right after
+         loop(); the loop transition above already starts it correctly. */
+      if (__nbgmFix.desired !== id) return __nbgmDispatch("loop", id);
+      return true;
+    }
+    if (method === "resume") {
+      if (__nbgmFix.desired !== id) return __nbgmDispatch("loop", id);
+      __nbgmHeal(true); return true;
+    }
+    if (method === "pause" || method === "stop") {
+      if (__nbgmFix.desired === id) {
+        __nbgmFix.desired = null; var g2 = ++__nbgmFix.gen;
+        __nbgmEnqueue(async function () { await __nbgmRaw("stop", id); if (g2 === __nbgmFix.gen) __nbgmVerify(g2, 0); });
+      } else __nbgmEnqueue(function () { return __nbgmRaw("stop", id); });
+      return true;
+    }
+    return false;
+  }
+  try {
+    document.addEventListener("pointerdown", function () { __nbgmHeal(false); }, true);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) setTimeout(function () { __nbgmHeal(true); }, 350); });
+  } catch (e) {}
+function bgmStopOne(id){
     if(!bgmNative()) return;
-    try{ var pr = bgm.plugin.stop({ assetId: id }); if(pr && pr.catch) pr.catch(function(){}); }catch(e){}
+    __nbgmDispatch("stop", id);
   }
   function bgmStop(){
     bgm.cur = null;
@@ -2002,18 +2101,7 @@ render();
       if(!bgm.ready || bgm.cur === want) return;
       bgmStopOne(other.id);
       bgm.cur = want;
-      try{
-        var st = bgm.plugin.stop({ assetId: t.id });
-        var go = function(){
-          if(bgm.cur !== want) return;
-          try{ var pr = bgm.plugin.loop({ assetId: t.id }); if(pr && pr.catch) pr.catch(function(){}); }catch(e){}
-          /* Android shell fix (2026-12-14): the Android plugin's loop() only sets looping and never starts playback (the iOS loop() starts it), so start it explicitly on Android only. */
-          if(window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform() === "android"){
-            try{ var pp = bgm.plugin.play({ assetId: t.id }); if(pp && pp.catch) pp.catch(function(){}); }catch(e){}
-          }
-        };
-        if(st && st.then) st.then(go).catch(go); else go();
-      }catch(e){}
+      __nbgmDispatch("loop", t.id);
     }else{
       bgmWebEnsure();
       for(var key of ["title", "play"]){
