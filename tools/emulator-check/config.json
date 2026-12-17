@@ -1,0 +1,31 @@
+{
+  "title": "Dream Boat",
+  "package": "jp.madays.dreamboat",
+  "ageGate": "boat",
+  "bgmAssetIds": [
+    "bgm-dream-boat",
+    "bgm-dream-boat-play"
+  ],
+  "banner": {
+    "position": "bottom",
+    "fixedPx": 66,
+    "labelPx": 0
+  },
+  "steps": [
+    {
+      "name": "title",
+      "wait": 3,
+      "banner": true,
+      "music": true,
+      "shot": "02-title-banner.png"
+    },
+    {
+      "name": "play",
+      "click": "#startBtn",
+      "wait": 4,
+      "banner": false,
+      "music": true,
+      "shot": "03-play.png"
+    }
+  ]
+}
