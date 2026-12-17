@@ -1,0 +1,314 @@
++ python3 tools/emulator-check/patch_test_ads.py
+static ad check (units found in source): {'interstitial': ['production', 'production'], 'banner': ['production', 'production'], 'rewarded': ['production', 'production']}
+static ad check: GAD app id present = True 
+CI patch: test units + test app id (1), throwaway only
++ npm ci --no-audit --no-fund
+
+added 103 packages in 2s
++ npx cap sync android
+✔ Copying web assets from www to android/app/src/main/assets/public in 36.27ms
+✔ Creating capacitor.config.json in android/app/src/main/assets in 507.72μs
+✔ copy android in 42.31ms
+✔ Updating Android plugins in 654.12μs
+[info] Found 3 Capacitor plugins for android:
+       @capacitor-community/admob@8.5.1
+       @capacitor-community/in-app-review@8.0.0
+       @capacitor-community/native-audio@8.0.0
+✔ update android in 22.95ms
+[info] Sync finished in 0.079s
++ SDK=/usr/local/lib/android/sdk
++ echo SDK=/usr/local/lib/android/sdk
+SDK=/usr/local/lib/android/sdk
++ yes
++ /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --licenses
+yes: standard output: Broken pipe
++ true
++ /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager 'platforms;android-36' 'build-tools;36.0.0' platform-tools emulator 'system-images;android-35;google_apis;x86_64'
+Loading package information...                                                  Loading local repository...                                                     [                                       ] 3% Loading local repository...        [                                       ] 3% Fetch remote repository...         [=                                      ] 3% Fetch remote repository...         [=                                      ] 4% Fetch remote repository...         [=                                      ] 5% Fetch remote repository...         [==                                     ] 5% Fetch remote repository...         [==                                     ] 6% Fetch remote repository...         [==                                     ] 7% Fetch remote repository...         [==                                     ] 7% Computing updates...               [===                                    ] 8% Computing updates...               [===                                    ] 10% Computing updates...              [===                                    ] 10% Installing Android Emulator       [===                                    ] 10% Downloading emulator-linux_x64-169[====                                   ] 10% Downloading emulator-linux_x64-169[====                                   ] 11% Downloading emulator-linux_x64-169[====                                   ] 12% Downloading emulator-linux_x64-169[=====                                  ] 13% Downloading emulator-linux_x64-169[=====                                  ] 14% Downloading emulator-linux_x64-169[=====                                  ] 15% Downloading emulator-linux_x64-169[======                                 ] 15% Downloading emulator-linux_x64-169[======                                 ] 16% Downloading emulator-linux_x64-169[======                                 ] 17% Downloading emulator-linux_x64-169[=======                                ] 18% Downloading emulator-linux_x64-169[=======                                ] 19% Downloading emulator-linux_x64-169[=======                                ] 20% Downloading emulator-linux_x64-169[========                               ] 20% Downloading emulator-linux_x64-169[========                               ] 21% Downloading emulator-linux_x64-169[========                               ] 21% Unzipping...                      [========                               ] 21% Unzipping... emulator/            [========                               ] 21% Unzipping... emulator/resources/  [========                               ] 21% Unzipping... emulator/qsn         [========                               ] 21% Unzipping... emulator/emulator    [========                               ] 21% Unzipping... emulator/netsimd     [========                               ] 22% Unzipping... emulator/netsimd     [========                               ] 22% Unzipping... emulator/bin64/      [========                               ] 22% Unzipping... emulator/qemu/       [========                               ] 22% Unzipping... emulator/NOTICE.txt  [========                               ] 22% Unzipping... emulator/crashpad_han[========                               ] 22% Unzipping... emulator/source.prope[========                               ] 22% Unzipping... emulator/nimble_bridg[========                               ] 22% Unzipping... emulator/LICENSE     [========                               ] 22% Unzipping... emulator/lib/        [========                               ] 22% Unzipping... emulator/qemu-img    [========                               ] 22% Unzipping... emulator/include/    [========                               ] 22% Unzipping... emulator/NOTICE.csv  [========                               ] 22% Unzipping... emulator/lib64/      [========                               ] 22% Unzipping... emulator/emulator-che[========                               ] 22% Unzipping... emulator/crashreport [========                               ] 22% Unzipping... emulator/mksdcard    [========                               ] 22% Unzipping... emulator/resources/To[========                               ] 22% Unzipping... emulator/resources/de[========                               ] 22% Unzipping... emulator/resources/To[========                               ] 22% Unzipping... emulator/resources/de[========                               ] 22% Unzipping... emulator/resources/To[========                               ] 22% Unzipping... emulator/resources/ma[========                               ] 22% Unzipping... emulator/resources/de[========                               ] 22% Unzipping... emulator/resources/sk[========                               ] 22% Unzipping... emulator/resources/de[========                               ] 22% Unzipping... emulator/resources/ma[========                               ] 22% Unzipping... emulator/resources/po[========                               ] 22% Unzipping... emulator/resources/ma[=========                              ] 23% Unzipping... emulator/resources/ma[=========                              ] 23% Unzipping... emulator/resources/sk[=========                              ] 23% Unzipping... emulator/resources/ma[=========                              ] 23% Unzipping... emulator/bin64/e2fsck[=========                              ] 23% Unzipping... emulator/bin64/fsck.e[=========                              ] 23% Unzipping... emulator/bin64/tune2f[=========                              ] 23% Unzipping... emulator/bin64/resize[=========                              ] 23% Unzipping... emulator/bin64/mkfs.e[=========                              ] 23% Unzipping... emulator/qemu/linux-x[=========                              ] 24% Unzipping... emulator/qemu/linux-x[=========                              ] 25% Unzipping... emulator/qemu/linux-x[==========                             ] 25% Unzipping... emulator/qemu/linux-x[==========                             ] 26% Unzipping... emulator/qemu/linux-x[==========                             ] 26% Unzipping... emulator/lib/emulator[==========                             ] 26% Unzipping... emulator/lib/rtc_serv[==========                             ] 26% Unzipping... emulator/lib/advanced[==========                             ] 26% Unzipping... emulator/lib/cmake/  [==========                             ] 26% Unzipping... emulator/lib/emulator[==========                             ] 26% Unzipping... emulator/lib/control_[==========                             ] 26% Unzipping... emulator/lib/emulated[==========                             ] 26% Unzipping... emulator/lib/rtc_serv[==========                             ] 26% Unzipping... emulator/lib/emu-orig[==========                             ] 26% Unzipping... emulator/lib/hardware[==========                             ] 26% Unzipping... emulator/lib/pkgconfi[==========                             ] 26% Unzipping... emulator/lib/pc-bios/[==========                             ] 26% Unzipping... emulator/lib/snapshot[==========                             ] 26% Unzipping... emulator/lib/adb_serv[==========                             ] 26% Unzipping... emulator/lib/hostapd.[==========                             ] 26% Unzipping... emulator/lib/grpc_end[==========                             ] 26% Unzipping... emulator/lib/ca-bundl[==========                             ] 26% Unzipping... emulator/lib/ui_contr[==========                             ] 26% Unzipping... emulator/lib/snapshot[==========                             ] 26% Unzipping... emulator/lib/ice_conf[==========                             ] 26% Unzipping... emulator/lib/libflatb[==========                             ] 26% Unzipping... emulator/lib/emulator[==========                             ] 26% Unzipping... emulator/lib/waterfal[==========                             ] 26% Unzipping... emulator/lib/emulated[==========                             ] 26% Unzipping... emulator/lib/cmake/fl[==========                             ] 26% Unzipping... emulator/lib/pkgconfi[==========                             ] 26% Unzipping... emulator/lib/pc-bios/[==========                             ] 26% Unzipping... emulator/include/flat[==========                             ] 26% Unzipping... emulator/lib64/libgli[==========                             ] 26% Unzipping... emulator/lib64/libpro[==========                             ] 26% Unzipping... emulator/lib64/qt/   [==========                             ] 26% Unzipping... emulator/lib64/liband[==========                             ] 26% Unzipping... emulator/lib64/libgfx[==========                             ] 26% Unzipping... emulator/lib64/gles_l[==========                             ] 26% Unzipping... emulator/lib64/liband[==========                             ] 26% Unzipping... emulator/lib64/vulkan[==========                             ] 26% Unzipping... emulator/lib64/gles_s[==========                             ] 26% Unzipping... emulator/lib64/libemu[==========                             ] 26% Unzipping... emulator/lib64/libpro[==========                             ] 26% Unzipping... emulator/lib64/liband[==========                             ] 26% Unzipping... emulator/lib64/libtcm[==========                             ] 26% Unzipping... emulator/lib64/libima[==========                             ] 26% Unzipping... emulator/lib64/libc++[==========                             ] 26% Unzipping... emulator/lib64/liband[==========                             ] 26% Unzipping... emulator/lib64/libabs[==========                             ] 26% Unzipping... emulator/lib64/gles_a[==========                             ] 26% Unzipping... emulator/lib64/libsha[==========                             ] 26% Unzipping... emulator/lib64/libc++[==========                             ] 26% Unzipping... emulator/lib64/qt/res[==========                             ] 26% Unzipping... emulator/lib64/qt/lib[==========                             ] 26% Unzipping... emulator/lib64/qt/tra[==========                             ] 26% Unzipping... emulator/lib64/qt/plu[==========                             ] 26% Unzipping... emulator/lib64/qt/res[==========                             ] 27% Unzipping... emulator/lib64/qt/res[==========                             ] 27% Unzipping... emulator/lib64/qt/lib[===========                            ] 28% Unzipping... emulator/lib64/qt/lib[===========                            ] 29% Unzipping... emulator/lib64/qt/lib[===========                            ] 30% Unzipping... emulator/lib64/qt/lib[============                           ] 30% Unzipping... emulator/lib64/qt/lib[============                           ] 30% Unzipping... emulator/lib64/qt/tra[============                           ] 30% Unzipping... emulator/lib64/qt/plu[============                           ] 30% Unzipping... emulator/lib64/gles_l[============                           ] 31% Unzipping... emulator/lib64/gles_l[============                           ] 31% Unzipping... emulator/lib64/vulkan[============                           ] 32% Unzipping... emulator/lib64/vulkan[============                           ] 32% Unzipping... emulator/lib64/gles_s[============                           ] 32% Unzipping... emulator/lib64/gles_a[=============                          ] 33% Unzipping... emulator/lib64/gles_a[=====================                  ] 55% Unzipping... emulator/lib64/gles_a[=====================                  ] 55% Installing Google APIs Intel x86_6[=====================                  ] 55% Downloading x86_64-35_r09.zip... e[======================                 ] 55% Downloading x86_64-35_r09.zip... e[======================                 ] 56% Downloading x86_64-35_r09.zip... e[======================                 ] 57% Downloading x86_64-35_r09.zip... e[=======================                ] 58% Downloading x86_64-35_r09.zip... e[=======================                ] 59% Downloading x86_64-35_r09.zip... e[=======================                ] 60% Downloading x86_64-35_r09.zip... e[========================               ] 60% Downloading x86_64-35_r09.zip... e[========================               ] 61% Downloading x86_64-35_r09.zip... e[========================               ] 62% Downloading x86_64-35_r09.zip... e[=========================              ] 63% Downloading x86_64-35_r09.zip... e[=========================              ] 64% Downloading x86_64-35_r09.zip... e[=========================              ] 65% Downloading x86_64-35_r09.zip... e[==========================             ] 65% Downloading x86_64-35_r09.zip... e[==========================             ] 66% Downloading x86_64-35_r09.zip... e[==========================             ] 66% Unzipping... emulator/lib64/gles_a[==========================             ] 66% Unzipping... x86_64/NOTICE.txt    [==========================             ] 66% Unzipping... x86_64/VerifiedBootPa[==========================             ] 66% Unzipping... x86_64/advancedFeatur[==========================             ] 66% Unzipping... x86_64/build.prop    [==========================             ] 66% Unzipping... x86_64/encryptionkey.[==========================             ] 66% Unzipping... x86_64/kernel-ranchu [==========================             ] 66% Unzipping... x86_64/kernel_cmdline[==========================             ] 66% Unzipping... x86_64/ramdisk.img   [==========================             ] 66% Unzipping... x86_64/source.propert[==========================             ] 66% Unzipping... x86_64/system.img    [==========================             ] 67% Unzipping... x86_64/system.img    [===========================            ] 68% Unzipping... x86_64/system.img    [===========================            ] 69% Unzipping... x86_64/system.img    [===========================            ] 70% Unzipping... x86_64/system.img    [============================           ] 70% Unzipping... x86_64/system.img    [============================           ] 71% Unzipping... x86_64/system.img    [============================           ] 72% Unzipping... x86_64/system.img    [=============================          ] 73% Unzipping... x86_64/system.img    [=============================          ] 74% Unzipping... x86_64/system.img    [=============================          ] 75% Unzipping... x86_64/system.img    [==============================         ] 75% Unzipping... x86_64/system.img    [==============================         ] 76% Unzipping... x86_64/system.img    [==============================         ] 77% Unzipping... x86_64/system.img    [==============================         ] 77% Unzipping... x86_64/vendor.img    [==============================         ] 77% Unzipping... x86_64/data/empty_dat[==============================         ] 77% Unzipping... x86_64/data/local.pro[==============================         ] 77% Unzipping... x86_64/data/misc/Gold[==============================         ] 77% Unzipping... x86_64/data/misc/apns[==============================         ] 77% Unzipping... x86_64/data/misc/emul[==============================         ] 77% Unzipping... x86_64/data/misc/mode[==============================         ] 77% Unzipping... x86_64/data/misc/pixe[==============================         ] 78% Unzipping... x86_64/data/misc/pixe[=======================================] 100% Unzipping... x86_64/data/misc/pix
+
++ cd android
++ ./gradlew assembleDebug --no-daemon
+Downloading https://services.gradle.org/distributions/gradle-8.14.3-all.zip
+.....................10%.....................20%......................30%.....................40%......................50%.....................60%.....................70%......................80%.....................90%......................100%
+
+Welcome to Gradle 8.14.3!
+
+Here are the highlights of this release:
+ - Java 24 support
+ - GraalVM Native Image toolchain selection
+ - Enhancements to test reporting
+ - Build Authoring improvements
+
+For more details see https://docs.gradle.org/8.14.3/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :app
+WARNING: Using flatDir should be avoided because it doesn't support any meta-data formats.
+
+> Configure project :capacitor-cordova-android-plugins
+WARNING: Using flatDir should be avoided because it doesn't support any meta-data formats.
+
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :capacitor-android:preBuild UP-TO-DATE
+> Task :capacitor-android:preDebugBuild UP-TO-DATE
+> Task :capacitor-community-admob:preBuild UP-TO-DATE
+> Task :capacitor-community-admob:preDebugBuild UP-TO-DATE
+> Task :capacitor-community-in-app-review:preBuild UP-TO-DATE
+> Task :capacitor-community-in-app-review:preDebugBuild UP-TO-DATE
+> Task :capacitor-community-admob:writeDebugAarMetadata
+> Task :capacitor-community-in-app-review:writeDebugAarMetadata
+> Task :capacitor-android:writeDebugAarMetadata
+> Task :app:javaPreCompileDebug
+> Task :capacitor-community-native-audio:preBuild UP-TO-DATE
+> Task :capacitor-community-native-audio:preDebugBuild UP-TO-DATE
+> Task :capacitor-cordova-android-plugins:preBuild UP-TO-DATE
+> Task :capacitor-cordova-android-plugins:preDebugBuild UP-TO-DATE
+> Task :capacitor-cordova-android-plugins:writeDebugAarMetadata
+> Task :capacitor-community-native-audio:writeDebugAarMetadata
+> Task :capacitor-android:processDebugNavigationResources
+> Task :capacitor-community-admob:processDebugNavigationResources
+> Task :app:checkDebugAarMetadata
+> Task :capacitor-community-in-app-review:processDebugNavigationResources
+> Task :capacitor-community-native-audio:processDebugNavigationResources
+> Task :capacitor-cordova-android-plugins:processDebugNavigationResources
+> Task :app:processDebugNavigationResources
+> Task :app:generateDebugResValues
+> Task :capacitor-android:generateDebugResValues
+> Task :app:compileDebugNavigationResources
+> Task :capacitor-android:generateDebugResources
+> Task :capacitor-android:packageDebugResources
+> Task :capacitor-community-admob:generateDebugResValues
+> Task :capacitor-community-admob:generateDebugResources
+> Task :capacitor-community-admob:packageDebugResources
+> Task :capacitor-community-in-app-review:generateDebugResValues
+> Task :capacitor-community-in-app-review:generateDebugResources
+> Task :capacitor-community-in-app-review:packageDebugResources
+> Task :capacitor-community-native-audio:generateDebugResValues
+> Task :capacitor-community-native-audio:generateDebugResources
+> Task :capacitor-community-native-audio:packageDebugResources
+> Task :capacitor-cordova-android-plugins:generateDebugResValues
+> Task :capacitor-cordova-android-plugins:generateDebugResources
+> Task :capacitor-cordova-android-plugins:packageDebugResources
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :app:mergeDebugResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :capacitor-android:extractDeepLinksDebug
+> Task :capacitor-community-admob:extractDeepLinksDebug
+> Task :capacitor-community-in-app-review:extractDeepLinksDebug
+> Task :app:parseDebugLocalResources
+> Task :capacitor-community-native-audio:extractDeepLinksDebug
+> Task :capacitor-community-in-app-review:processDebugManifest
+> Task :capacitor-android:processDebugManifest
+> Task :capacitor-community-admob:processDebugManifest
+> Task :capacitor-community-native-audio:processDebugManifest
+> Task :capacitor-cordova-android-plugins:extractDeepLinksDebug
+> Task :capacitor-cordova-android-plugins:processDebugManifest
+> Task :capacitor-android:compileDebugLibraryResources
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :capacitor-community-admob:compileDebugLibraryResources
+> Task :capacitor-android:parseDebugLocalResources
+> Task :capacitor-community-in-app-review:compileDebugLibraryResources
+> Task :app:processDebugManifestForPackage
+> Task :capacitor-community-admob:parseDebugLocalResources
+> Task :capacitor-community-native-audio:compileDebugLibraryResources
+> Task :capacitor-community-in-app-review:parseDebugLocalResources
+> Task :capacitor-community-admob:generateDebugRFile
+> Task :capacitor-android:generateDebugRFile
+> Task :capacitor-community-native-audio:parseDebugLocalResources
+> Task :capacitor-cordova-android-plugins:compileDebugLibraryResources
+> Task :capacitor-community-in-app-review:generateDebugRFile
+> Task :capacitor-community-native-audio:generateDebugRFile
+> Task :capacitor-community-admob:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :capacitor-android:javaPreCompileDebug
+> Task :capacitor-community-admob:javaPreCompileDebug
+> Task :capacitor-cordova-android-plugins:parseDebugLocalResources
+
+> Task :capacitor-android:compileDebugJavaWithJavac
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :capacitor-cordova-android-plugins:generateDebugRFile
+> Task :capacitor-android:bundleLibCompileToJarDebug
+> Task :app:processDebugResources
+> Task :capacitor-community-in-app-review:javaPreCompileDebug
+> Task :capacitor-community-native-audio:javaPreCompileDebug
+> Task :capacitor-cordova-android-plugins:javaPreCompileDebug
+> Task :capacitor-community-in-app-review:compileDebugJavaWithJavac
+> Task :capacitor-community-in-app-review:bundleLibCompileToJarDebug
+
+> Task :capacitor-community-native-audio:compileDebugJavaWithJavac
+Note: /home/runner/work/mizu-dream-boat-ios/mizu-dream-boat-ios/node_modules/@capacitor-community/native-audio/android/src/main/java/com/getcapacitor/community/audio/NativeAudio.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :capacitor-community-native-audio:bundleLibCompileToJarDebug
+> Task :capacitor-cordova-android-plugins:compileDebugJavaWithJavac NO-SOURCE
+> Task :capacitor-cordova-android-plugins:bundleLibCompileToJarDebug
+> Task :app:mergeDebugShaders
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :capacitor-android:mergeDebugShaders
+> Task :capacitor-android:compileDebugShaders NO-SOURCE
+> Task :capacitor-android:generateDebugAssets UP-TO-DATE
+> Task :capacitor-android:mergeDebugAssets
+> Task :capacitor-community-admob:mergeDebugShaders
+> Task :capacitor-community-admob:compileDebugShaders NO-SOURCE
+> Task :capacitor-community-admob:generateDebugAssets UP-TO-DATE
+> Task :capacitor-community-admob:mergeDebugAssets
+> Task :capacitor-community-in-app-review:mergeDebugShaders
+> Task :capacitor-community-in-app-review:compileDebugShaders NO-SOURCE
+> Task :capacitor-community-in-app-review:generateDebugAssets UP-TO-DATE
+> Task :capacitor-community-in-app-review:mergeDebugAssets
+> Task :capacitor-community-native-audio:mergeDebugShaders
+> Task :capacitor-community-native-audio:compileDebugShaders NO-SOURCE
+> Task :capacitor-community-native-audio:generateDebugAssets UP-TO-DATE
+> Task :capacitor-community-native-audio:mergeDebugAssets
+> Task :capacitor-cordova-android-plugins:mergeDebugShaders
+> Task :capacitor-cordova-android-plugins:compileDebugShaders NO-SOURCE
+> Task :capacitor-cordova-android-plugins:generateDebugAssets UP-TO-DATE
+> Task :capacitor-cordova-android-plugins:mergeDebugAssets
+> Task :app:mergeDebugAssets
+> Task :capacitor-community-in-app-review:bundleLibRuntimeToJarDebug
+> Task :capacitor-community-native-audio:bundleLibRuntimeToJarDebug
+> Task :app:compressDebugAssets
+> Task :capacitor-android:bundleLibRuntimeToJarDebug
+> Task :capacitor-cordova-android-plugins:bundleLibRuntimeToJarDebug
+> Task :app:desugarDebugFileDependencies
+> Task :app:processDebugJavaRes NO-SOURCE
+> Task :capacitor-android:processDebugJavaRes
+> Task :capacitor-community-in-app-review:processDebugJavaRes NO-SOURCE
+> Task :capacitor-community-native-audio:processDebugJavaRes NO-SOURCE
+> Task :capacitor-cordova-android-plugins:processDebugJavaRes NO-SOURCE
+> Task :capacitor-community-in-app-review:bundleLibRuntimeToDirDebug
+> Task :app:checkDebugDuplicateClasses
+
+> Task :capacitor-community-admob:compileDebugKotlin
+w: file:///home/runner/work/mizu-dream-boat-ios/mizu-dream-boat-ios/node_modules/@capacitor-community/admob/android/src/main/java/com/getcapacitor/community/admob/banner/BannerAdSizeEnum.kt:15:25 'static field SMART_BANNER: AdSize' is deprecated. Deprecated in Java.
+
+> Task :app:mergeExtDexDebug
+
+> Task :capacitor-community-admob:compileDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :capacitor-community-admob:bundleLibRuntimeToJarDebug
+> Task :capacitor-community-admob:bundleLibCompileToJarDebug
+> Task :capacitor-community-admob:processDebugJavaRes
+> Task :app:compileDebugJavaWithJavac
+> Task :app:dexBuilderDebug
+> Task :app:mergeDebugGlobalSynthetics
+> Task :capacitor-community-native-audio:bundleLibRuntimeToDirDebug
+> Task :capacitor-android:bundleLibRuntimeToDirDebug
+> Task :capacitor-community-admob:bundleLibRuntimeToDirDebug
+> Task :capacitor-cordova-android-plugins:bundleLibRuntimeToDirDebug
+> Task :app:mergeProjectDexDebug
+> Task :app:mergeDebugJniLibFolders
+> Task :capacitor-android:mergeDebugJniLibFolders
+> Task :capacitor-android:mergeDebugNativeLibs NO-SOURCE
+> Task :capacitor-android:copyDebugJniLibsProjectOnly
+> Task :capacitor-community-admob:mergeDebugJniLibFolders
+> Task :capacitor-community-admob:mergeDebugNativeLibs NO-SOURCE
+> Task :capacitor-community-admob:copyDebugJniLibsProjectOnly
+> Task :capacitor-community-in-app-review:mergeDebugJniLibFolders
+> Task :capacitor-community-in-app-review:mergeDebugNativeLibs NO-SOURCE
+> Task :capacitor-community-in-app-review:copyDebugJniLibsProjectOnly
+> Task :capacitor-community-native-audio:mergeDebugJniLibFolders
+> Task :capacitor-community-native-audio:mergeDebugNativeLibs NO-SOURCE
+> Task :capacitor-community-native-audio:copyDebugJniLibsProjectOnly
+> Task :capacitor-cordova-android-plugins:mergeDebugJniLibFolders
+> Task :capacitor-cordova-android-plugins:mergeDebugNativeLibs NO-SOURCE
+> Task :capacitor-cordova-android-plugins:copyDebugJniLibsProjectOnly
+> Task :app:mergeDebugNativeLibs
+> Task :app:mergeLibDexDebug
+> Task :app:mergeDebugJavaResource
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libnative_ui_png.so. Run with --info option to learn more.
+
+> Task :capacitor-android:checkDebugAarMetadata
+> Task :capacitor-android:stripDebugDebugSymbols NO-SOURCE
+> Task :capacitor-android:copyDebugJniLibsProjectAndLocalJars
+> Task :capacitor-android:extractDebugAnnotations
+> Task :capacitor-android:extractDeepLinksForAarDebug
+> Task :capacitor-android:mergeDebugGeneratedProguardFiles
+> Task :capacitor-android:mergeDebugConsumerProguardFiles
+> Task :capacitor-android:prepareDebugArtProfile
+> Task :capacitor-android:prepareLintJarForPublish
+> Task :capacitor-android:mergeDebugJavaResource
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+> Task :capacitor-android:syncDebugLibJars
+> Task :capacitor-android:bundleDebugAar
+> Task :capacitor-android:assembleDebug
+> Task :capacitor-community-admob:checkDebugAarMetadata
+> Task :capacitor-community-admob:stripDebugDebugSymbols NO-SOURCE
+> Task :capacitor-community-admob:copyDebugJniLibsProjectAndLocalJars
+> Task :capacitor-community-admob:extractDebugAnnotations
+> Task :capacitor-community-admob:extractDeepLinksForAarDebug
+> Task :capacitor-community-admob:mergeDebugGeneratedProguardFiles
+> Task :capacitor-community-admob:mergeDebugConsumerProguardFiles
+> Task :capacitor-community-admob:prepareDebugArtProfile
+> Task :capacitor-community-admob:prepareLintJarForPublish
+> Task :capacitor-community-admob:mergeDebugJavaResource
+> Task :capacitor-community-in-app-review:checkDebugAarMetadata
+> Task :capacitor-community-admob:syncDebugLibJars
+> Task :capacitor-community-admob:bundleDebugAar
+> Task :capacitor-community-admob:assembleDebug
+> Task :capacitor-community-in-app-review:stripDebugDebugSymbols NO-SOURCE
+> Task :capacitor-community-in-app-review:copyDebugJniLibsProjectAndLocalJars
+> Task :capacitor-community-in-app-review:extractDebugAnnotations
+> Task :capacitor-community-in-app-review:extractDeepLinksForAarDebug
+> Task :capacitor-community-in-app-review:mergeDebugGeneratedProguardFiles
+> Task :capacitor-community-in-app-review:mergeDebugConsumerProguardFiles
+> Task :capacitor-community-in-app-review:prepareDebugArtProfile
+> Task :capacitor-community-in-app-review:prepareLintJarForPublish
+> Task :capacitor-community-in-app-review:mergeDebugJavaResource
+> Task :capacitor-community-native-audio:checkDebugAarMetadata
+> Task :capacitor-community-in-app-review:syncDebugLibJars
+> Task :capacitor-community-in-app-review:bundleDebugAar
+> Task :capacitor-community-in-app-review:assembleDebug
+> Task :capacitor-community-native-audio:stripDebugDebugSymbols NO-SOURCE
+> Task :capacitor-community-native-audio:copyDebugJniLibsProjectAndLocalJars
+> Task :capacitor-community-native-audio:extractDebugAnnotations
+> Task :capacitor-community-native-audio:extractDeepLinksForAarDebug
+> Task :capacitor-community-native-audio:mergeDebugGeneratedProguardFiles
+> Task :capacitor-community-native-audio:mergeDebugConsumerProguardFiles
+> Task :capacitor-community-native-audio:prepareDebugArtProfile
+> Task :capacitor-community-native-audio:prepareLintJarForPublish
+> Task :capacitor-community-native-audio:mergeDebugJavaResource
+> Task :capacitor-cordova-android-plugins:checkDebugAarMetadata
+> Task :capacitor-community-native-audio:syncDebugLibJars
+> Task :capacitor-community-native-audio:bundleDebugAar
+> Task :capacitor-community-native-audio:assembleDebug
+> Task :capacitor-cordova-android-plugins:stripDebugDebugSymbols NO-SOURCE
+> Task :capacitor-cordova-android-plugins:copyDebugJniLibsProjectAndLocalJars
+> Task :capacitor-cordova-android-plugins:extractDebugAnnotations
+> Task :capacitor-cordova-android-plugins:extractDeepLinksForAarDebug
+> Task :capacitor-cordova-android-plugins:mergeDebugGeneratedProguardFiles
+> Task :capacitor-cordova-android-plugins:mergeDebugConsumerProguardFiles
+> Task :capacitor-cordova-android-plugins:prepareDebugArtProfile
+> Task :capacitor-cordova-android-plugins:prepareLintJarForPublish
+> Task :capacitor-cordova-android-plugins:mergeDebugJavaResource
+> Task :capacitor-cordova-android-plugins:syncDebugLibJars
+> Task :capacitor-cordova-android-plugins:bundleDebugAar
+> Task :capacitor-cordova-android-plugins:assembleDebug
+
+[Incubating] Problems report is available at: file:///home/runner/work/mizu-dream-boat-ios/mizu-dream-boat-ios/android/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 1m 47s
+188 actionable tasks: 188 executed
++ ls -l app/build/outputs/apk/debug/
+total 22616
+-rw-r--r-- 1 runner runner 23153943 Dec 17 14:27 app-debug.apk
+-rw-r--r-- 1 runner runner      401 Dec 17 14:27 output-metadata.json

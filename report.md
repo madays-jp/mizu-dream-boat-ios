@@ -1,0 +1,21 @@
+# Emulator check — Dream Boat
+
+- **PASS** launch — pid=5457
+- **INFO** first launch state — {"lang": "ja", "navigatorLanguage": "ja-JP", "docTitle": "ミズーの夢物語 ボートで世界一周しちゃえ〜", "innerWidth": 412, "innerHeight": 867, "dpr": 2.625, "ageCommon": false, "ageBoat": true, "bodyClass": "db-banner-on", "vars": {"--mizu-banner-h": "", "--sky-banner-h": "", "--tsubo-banner-h": "", "--offline-banner-height": "", "--banner-h": "", "--db-banner-h": ""}, "extra": {"boatBanner": {"ready": false, "created": false, "visible": true, "adult": true}, "tsuboAds": null, "gameState": null, "mode": null, "ctx": null, "coverMuted": null}, "text": "つぎの めじるし みなとの 灯台 あと 100 m ボート：1.5m（ミズー専用ボート） ミズー「ボートで世界一周するんだ！」 あと 40,000 km 漕いだ距離：0 m ／ 漕いだ回数：0 回 ／ 1漕ぎ +1m 🚣 漕ぐ！ おしっぱなしでも こげるよ 🌬 追い風ブースト ×3（広告） お兄ちゃん 1 kmで合流 ママ 100 kmで合流 パパ 5,000 kmで合流 ミズーの夢物語 ボートで世界一周 しちゃえ〜 目標は地球一周 40,000km。 マラソン約948回分、東京〜大阪の約80回分。 ……ボートで。 出発する！ ほかのゲーム ▾ 年齢の確認 広告の表示方法を決めるため、生まれた年を教えてください。この情報はこの端末の中にだけ保存され、外部に送信されることはありません。 年を選んでください 2026年 2025年 2024年 2023年 2022年 2021年 2020年 2019年 2018年 2017年 2016年 2015年 2014年 2013年 2012年 2011年 2010年 2009年 2008年 2007年 2006年 2005年 2004年 200"}
+- **PASS** japanese device opens in japanese — nav=ja-JP lang=ja title='ミズーの夢物語 ボートで世界一周しちゃえ〜' text='つぎの めじるし みなとの 灯台 あと 100 m ボート：1.5m（ミズー専用ボート） ミズー「ボートで世界一周するんだ！」 あと 40,000 km 漕いだ距離：0 m ／ 漕いだ回数：0 回 ／ 1漕ぎ +1m 🚣 漕ぐ！ おしっぱなしでも こげるよ 🌬 追い風ブースト ×3（広告） お兄ちゃん 1 kmで合流 '
+- **PASS** age gate on first launch — mizuAgeGateYear
+- **PASS** age gate passable — confirm=OK
+- **PASS** banner loaded title — events=[{'e': 'bannerAdSizeChanged', 'height': 64, 'width': 411}, {'e': 'bannerAdLoaded'}] vars={'--mizu-banner-h': '', '--sky-banner-h': '', '--tsubo-banner-h': '', '--offline-banner-height': '', '--banner-h': '', '--db-banner-h': '64px'} extra={'boatBanner': {'ready': True, 'created': True, 'visible': True, 'adult': True}, 'tsuboAds': None, 'gameState': None, 'mode': None, 'ctx': None, 'coverMuted': None}
+- **PASS** banner reserve title — real SDK height=64.0 label=0 need>=64.0 reserve=64.0 innerHeight=867
+- **PASS** banner overlap fixed title — zone=(803.0, 867) fixed=[]
+- **INFO** banner overlap all title — zone=(803.0, 867) els=[]
+- **INFO** state title — {"lang": "ja", "innerHeight": 867, "bodyClass": "db-banner-on", "vars": {"--mizu-banner-h": "", "--sky-banner-h": "", "--tsubo-banner-h": "", "--offline-banner-height": "", "--banner-h": "", "--db-banner-h": "64px"}, "extra": {"boatBanner": {"ready": true, "created": true, "visible": true, "adult": true}, "tsuboAds": null, "gameState": null, "mode": null, "ctx": null, "coverMuted": null}, "text": "つぎの めじるし みなとの 灯台 あと 100 m ボート：1.5m（ミズー専用ボート） ミズー「ボートで世界一周するんだ！」 あと 40,000 km 漕いだ距離：0 m ／ 漕いだ回数：0 回 ／ 1漕ぎ +1m 🚣 漕ぐ！ おしっぱなしでも こげるよ 🌬 追い風ブースト ×3（広告） お兄ちゃん 1 kmで合流 ママ 100 kmで合流 パパ 5,000 kmで合流 ミズーの夢物語 ボートで世界一周 しちゃえ〜 目標は地球一周 40,000km。 マラソン約948回分、東京〜大阪の約80回分。 ……ボートで。 出発する！ ほかのゲーム ▾", "jsErrors": []}
+- **PASS** music title — exactly one: bgm-dream-boat {'plugin': True, 'bgm-dream-boat': True, 'bgm-dream-boat-play': False}
+- **PASS** click play — #startBtn -> clicked vis=true
+- **INFO** banner state play — vars={'--mizu-banner-h': '', '--sky-banner-h': '', '--tsubo-banner-h': '', '--offline-banner-height': '', '--banner-h': '', '--db-banner-h': '64px'} events=[{'e': 'bannerAdSizeChanged', 'height': 64, 'width': 411}, {'e': 'bannerAdLoaded'}, {'e': 'bannerAdSizeChanged', 'height': 0, 'width': 0}] body=
+- **INFO** state play — {"lang": "ja", "innerHeight": 867, "bodyClass": "", "vars": {"--mizu-banner-h": "", "--sky-banner-h": "", "--tsubo-banner-h": "", "--offline-banner-height": "", "--banner-h": "", "--db-banner-h": "64px"}, "extra": {"boatBanner": {"ready": true, "created": true, "visible": false, "adult": true}, "tsuboAds": null, "gameState": null, "mode": null, "ctx": null, "coverMuted": null}, "text": "つぎの めじるし みなとの 灯台 あと 100 m ボート：1.5m（ミズー専用ボート） ミズー「ボートで世界一周するんだ！」 あと 40,000 km 漕いだ距離：0 m ／ 漕いだ回数：0 回 ／ 1漕ぎ +1m 🚣 漕ぐ！ おしっぱなしでも こげるよ 🌬 追い風ブースト ×3（広告） お兄ちゃん 1 kmで合流 ママ 100 kmで合流 パパ 5,000 kmで合流 01 ／ おやすみ 枕元に、おもちゃのボート。 ミズーはボートを見つめたまま、眠りにつきました。 スキップ タップで つぎへ", "jsErrors": []}
+- **PASS** music play — exactly one: bgm-dream-boat-play {'plugin': True, 'bgm-dream-boat': False, 'bgm-dream-boat-play': True}
+- **PASS** js errors during drive — none
+- **PASS** still alive — pid=5457
+- **PASS** logcat fatal — none
+- **INFO** logcat console errors — 0: []

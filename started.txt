@@ -1,0 +1,4 @@
+2026-12-17T14:24:44Z
+72d2783d15ac7d04219f0a17849a61c5741d5766
+Linux runnervm5g69j 7.0.0-1020-azure #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026 x86_64 GNU/Linux
+crw-rw---- 1 root kvm 10, 232 Dec 17 14:20 /dev/kvm
