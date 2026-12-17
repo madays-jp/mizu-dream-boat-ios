@@ -200,7 +200,7 @@
   .series-sub{display:block;font-size:9.5px;color:#b05f1e;margin-top:3px}
   .series-note{display:none;font-size:10px;color:#8a7a5c;margin-top:6px}
   .series-corner.open .series-note{display:block}
-  body.db-banner-on #titleModal{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+  body.db-banner-on #titleModal{padding-bottom:calc(var(--db-banner-h,66px) + env(safe-area-inset-bottom))}
   #dbBoostBtn{display:block;width:94%;margin:10px auto 0;padding:11px 0;font-size:15px;font-weight:bold;color:#08305a;background:#bfe8ff;border:none;border-radius:999px;box-shadow:0 4px 0 #7fb8d9;cursor:pointer}
   #dbBoostBtn[disabled]{opacity:.55;box-shadow:none}
   .card .clearArt{width:100%;border-radius:12px;margin:12px auto 0;display:block}
@@ -2528,8 +2528,7 @@ function bgmStopOne(id){
       if(p !== "ios" && p !== "android") return null;
     }
     var admob = Cap.Plugins.AdMob;
-    if(!admob || typeof admob.createBanner !== "function" ||
-       typeof admob.showBanner !== "function" ||
+    if(!admob || typeof admob.showBanner !== "function" ||
        typeof admob.hideBanner !== "function") return null;
     return admob;
   }
@@ -2537,16 +2536,33 @@ function bgmStopOne(id){
     var admob = plugin();
     if(!admob || !state.ready || state.created || state.creating) return;
     state.creating = true;
-    admob.createBanner({
-      adUnitId: BANNER_UNIT_ID[state.platform],
+    /* @capacitor-community/admob has no createBanner(): showBanner(opts)
+       creates+shows, resumeBanner() re-shows (emulator check 2026-12-17:
+       the old createBanner guard made plugin() return null, so the title
+       banner never initialised at all). The reserved slot follows the
+       SDK-reported real height instead of a fixed 66px. */
+    if(!state.sizeListener && typeof admob.addListener === "function"){
+      state.sizeListener = true;
+      admob.addListener("bannerAdSizeChanged", function(size){
+        var h = size && typeof size.height === "number" ? size.height : 0;
+        if(h > 0) document.documentElement.style.setProperty("--db-banner-h", h + "px");
+      });
+      admob.addListener("bannerAdFailedToLoad", function(){
+        state.created = false; state.creating = false;
+      });
+    }
+    var opts = {
+      adId: BANNER_UNIT_ID[state.platform],
       position: "BOTTOM_CENTER",
       adSize: "ADAPTIVE_BANNER",
-      isTesting: AD_IS_TESTING,
-      npa: state.adult ? undefined : true
-    }).then(function(){
+      margin: 0,
+      isTesting: AD_IS_TESTING
+    };
+    if(!state.adult) opts.npa = true;
+    admob.showBanner(opts).then(function(){
       state.creating = false;
       state.created = true;
-      if(state.visible) showBanner();
+      if(!state.visible) hideBanner();
     }).catch(function(){
       state.creating = false;
     });
@@ -2555,7 +2571,7 @@ function bgmStopOne(id){
     var admob = plugin();
     if(!admob || !state.ready) return;
     if(!state.created){ ensureCreated(); return; }
-    admob.showBanner().then(function(){}, function(){});
+    if(typeof admob.resumeBanner === "function") admob.resumeBanner().then(function(){}, function(){});
   }
   function hideBanner(){
     var admob = plugin();
