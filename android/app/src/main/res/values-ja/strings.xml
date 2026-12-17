@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Home-screen name follows the device language (2026-12-17 language-hole sweep). -->
+    <string name="app_name">ミズーの夢物語 ボートで世界一周しちゃえ〜</string>
+    <string name="title_activity_main">ミズーの夢物語 ボートで世界一周しちゃえ〜</string>
+</resources>
