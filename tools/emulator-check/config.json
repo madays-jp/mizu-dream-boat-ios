@@ -8,7 +8,7 @@
   ],
   "banner": {
     "position": "bottom",
-    "fixedPx": 66,
+    "cssVar": "--db-banner-h",
     "labelPx": 0
   },
   "steps": [
