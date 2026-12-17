@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Mizu: Dream Boat</string>
-    <string name="title_activity_main">Mizu: Dream Boat</string>
+    <string name="app_name">ミズーの夢物語 ボートで世界一周しちゃえ〜</string>
+    <string name="title_activity_main">ミズーの夢物語 ボートで世界一周しちゃえ〜</string>
     <string name="package_name">jp.madays.dreamboat</string>
     <string name="custom_url_scheme">jp.madays.dreamboat</string>
 </resources>
