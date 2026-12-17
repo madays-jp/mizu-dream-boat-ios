@@ -2249,11 +2249,9 @@ render();
 </script>
 <!-- ================================================================
   STORE DIFF (app builds only): AdMob interstitial for Dream Boat.
-  TEST WIRING (2026-12-17): Google sample app + test unit IDs.
-  Production app/unit IDs do not exist yet (AdMob console work is
-  with the parent agent); swap AD_UNIT_ID + AD_IS_TESTING=false
-  when the production IDs arrive — same swap points as Starry Steps
-  (admob-ids.md). Policy (Mizu standard):
+  PRODUCTION WIRING (2026-12-17): production app/unit IDs
+  connected (AD_IS_TESTING=false). ID registry: titles/dream-boat/
+  admob-ids.md. Policy (Mizu standard):
   - Show ONLY at the clear-exit hook the adapter below installs on
     the goal modal's title button; this block only exposes
     MizuAds.showInterstitialNow(done).
@@ -2263,10 +2261,10 @@ render();
 (function(){
   "use strict";
   var AD_UNIT_ID = {
-    ios: "ca-app-pub-3940256099942544/4411468910",
-    android: "ca-app-pub-3940256099942544/1033173712"
+    ios: "ca-app-pub-4685750159581820/7526001589",
+    android: "ca-app-pub-4685750159581820/6037587742"
   };
-  var AD_IS_TESTING = true;
+  var AD_IS_TESTING = false;
   var state = {
     platform: null, native: false, ready: false, preparing: false,
     loaded: false, loading: false, showing: false,
@@ -2410,7 +2408,7 @@ render();
 </script>
 <!-- ================================================================
   STORE DIFF (app builds only): AdMob banner for Dream Boat.
-  TEST WIRING (2026-12-17): Google test unit IDs (see the
+  PRODUCTION WIRING (2026-12-17): production unit IDs (see the
   interstitial block above). Placement (Mizu standard):
   - Shown ONLY while the title modal is up (the adapter below calls
     MizuBanner.show/hide). BOTTOM_CENTER, adaptive size; the game
@@ -2422,10 +2420,10 @@ render();
 (function(){
   "use strict";
   var BANNER_UNIT_ID = {
-    ios: "ca-app-pub-3940256099942544/2934735716",
-    android: "ca-app-pub-3940256099942544/6300978111"
+    ios: "ca-app-pub-4685750159581820/5993501506",
+    android: "ca-app-pub-4685750159581820/7267054721"
   };
-  var AD_IS_TESTING = true;
+  var AD_IS_TESTING = false;
   var state = {
     platform: null, native: false, ready: false, preparing: false,
     created: false, creating: false, visible: false,
@@ -2546,7 +2544,7 @@ render();
 </script>
 <!-- ================================================================
   STORE DIFF (app builds only): AdMob rewarded for Dream Boat.
-  TEST WIRING (2026-12-17): Google test unit IDs (see above).
+  PRODUCTION WIRING (2026-12-17): production unit IDs (see above).
   Offer (voluntary only, Mizu standard): the "tailwind boost"
   button the adapter below places under the magic panel — watch an
   ad and the next 30 strokes count x3. Nothing is granted when the
@@ -2556,10 +2554,10 @@ render();
 (function(){
   "use strict";
   var REWARDED_UNIT_ID = {
-    ios: "ca-app-pub-3940256099942544/1712485313",
-    android: "ca-app-pub-3940256099942544/5224354917"
+    ios: "ca-app-pub-4685750159581820/6179177642",
+    android: "ca-app-pub-4685750159581820/6913674818"
   };
-  var AD_IS_TESTING = true;
+  var AD_IS_TESTING = false;
   var state = {
     platform: null, native: false, ready: false, preparing: false,
     loaded: false, loading: false, showing: false,
