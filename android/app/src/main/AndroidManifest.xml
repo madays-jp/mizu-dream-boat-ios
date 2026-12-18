@@ -40,4 +40,9 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- juice-kit haptics: navigator.vibrate() in the WebView is a silent
+         no-op without this (round3 native audit 2026-12-18; verified absent
+         from real AABs, SDK merge does not add it). -->
+    <uses-permission android:name="android.permission.VIBRATE" />
 </manifest>
