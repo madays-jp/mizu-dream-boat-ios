@@ -191,6 +191,10 @@
   .series-corner{margin:14px auto 4px;max-width:430px}
   .series-toggle{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;background:none;border:none;cursor:pointer;font:inherit;padding:2px 0}
   .series-toggle .series-title{font-size:12px;letter-spacing:.14em;color:#4a5d23;font-weight:700}
+/* Play Families ad-format fix (2026-12-18): the cross-promo corner is
+   advertising for other apps, so it carries a visible 「広告」 badge
+   next to its heading at all times (collapsed or open). */
+.series-ad-badge{display:inline-block;background:#f5a623;color:#402c10;font-weight:800;border-radius:6px;padding:1px 7px;font-size:10.5px;letter-spacing:.08em;line-height:1.5;vertical-align:middle;flex:none}
   .series-chev{color:#4a5d23;font-size:12px;transition:transform .25s}
   .series-corner.open .series-chev{transform:rotate(180deg)}
   .series-corner .series-row{display:none;gap:6px;flex-wrap:wrap}
@@ -200,7 +204,7 @@
   .series-sub{display:block;font-size:9.5px;color:#b05f1e;margin-top:3px}
   .series-note{display:none;font-size:10px;color:#8a7a5c;margin-top:6px}
   .series-corner.open .series-note{display:block}
-  body.db-banner-on #titleModal{padding-bottom:calc(var(--db-banner-h,66px) + env(safe-area-inset-bottom))}
+  body.db-banner-on #titleModal{padding-bottom:calc(var(--db-banner-h,82px) + env(safe-area-inset-bottom))}
   #dbBoostBtn{display:block;width:94%;margin:10px auto 0;padding:11px 0;font-size:15px;font-weight:bold;color:#08305a;background:#bfe8ff;border:none;border-radius:999px;box-shadow:0 4px 0 #7fb8d9;cursor:pointer}
   #dbBoostBtn[disabled]{opacity:.55;box-shadow:none}
   .card .clearArt{width:100%;border-radius:12px;margin:12px auto 0;display:block}
@@ -450,7 +454,7 @@
          putter golf, then color sort (user decision 2026-12-16). -->
     <div class="series-corner" id="seriesCorner">
       <button type="button" class="series-toggle" id="seriesToggle" aria-expanded="false">
-        <span class="series-title">ほかのゲーム</span><span class="series-chev">▾</span>
+        <span class="series-ad-badge">広告</span><span class="series-title">ほかのゲーム</span><span class="series-chev">▾</span>
       </button>
       <div class="series-row" id="seriesRow">
         <a class="series-card" href="https://apps.apple.com/jp/app/id6835406940" data-play="jp.madays.puttergolf"><span class="series-name">パターゴルフ</span><span class="series-sub">100コース</span></a>
@@ -2401,7 +2405,17 @@ function bgmStopOne(id){
     }
     return att.requestPermission().then(function(){}, function(){});
   }
+  /* Play Families ad-format fix (2026-12-18, after the nyorotto /
+     kaidan rejections for "不明瞭な広告 / 特典"): on Android a player
+     who is not a confirmed adult (child, or the gate left unanswered
+     -- this gate resolves unknown as not-adult) never gets an
+     interstitial at all; it is not even preloaded. Adults and iOS
+     keep the historical cadence. */
+  function interstitialBlocked(){
+    return state.platform === "android" && state.ageDecided && !state.adult;
+  }
   function load(){
+    if(interstitialBlocked()) return;
     var admob = plugin();
     if(!admob || !state.ready || state.loaded || state.loading || state.showing) return;
     state.loading = true;
@@ -2457,6 +2471,7 @@ function bgmStopOne(id){
     var doneCalled = false;
     function done(){ if(!doneCalled){ doneCalled = true; if(typeof onDone === "function") onDone(); } }
     var admob = plugin();
+    if(interstitialBlocked()){ done(); return false; } // child/unconfirmed: exits are never intercepted
     if(!admob || !state.ready || state.showing){ done(); return false; }
     if(!state.loaded){ load(); done(); return false; }
     state.showing = true;
@@ -2520,6 +2535,28 @@ function bgmStopOne(id){
     created: false, creating: false, visible: false,
     ageDecided: false, adult: true
   };
+
+  /* 「広告」 label strip (Play Families ad-format fix, 2026-12-18,
+     pig-escape standard shape): the banner is requested with a
+     bottom margin of AD_LABEL_H, so this fixed strip fills exactly
+     the space under it and the two read as one framed unit, clearly
+     marked as advertising. Visible ONLY while a banner is actually
+     up, pointer-events:none, and the layout reserves banner height
+     + AD_LABEL_H, so it never covers game content. */
+  var AD_LABEL_H = 16;
+  var adLabel = document.createElement('div');
+  adLabel.id = 'mizu-ad-label';
+  adLabel.textContent = '広告';
+  adLabel.style.cssText = 'position:fixed;left:0;right:0;bottom:0;height:' + AD_LABEL_H + 'px;' +
+    'display:none;align-items:center;justify-content:center;z-index:99999;pointer-events:none;' +
+    'background:rgba(30,34,38,.94);color:rgba(255,255,255,.88);' +
+    'font-size:10px;font-weight:700;letter-spacing:.4em;text-indent:.4em;line-height:1;';
+  if (document.body) document.body.appendChild(adLabel);
+  else document.addEventListener('DOMContentLoaded', function () { document.body.appendChild(adLabel); });
+  function syncAdLabel() {
+    adLabel.style.display = (state.visible && state.created) ? 'flex' : 'none';
+  }
+
   function plugin(){
     var Cap = window.Capacitor;
     if(!Cap || !Cap.Plugins) return null;
@@ -2545,26 +2582,28 @@ function bgmStopOne(id){
       state.sizeListener = true;
       admob.addListener("bannerAdSizeChanged", function(size){
         var h = size && typeof size.height === "number" ? size.height : 0;
-        if(h > 0) document.documentElement.style.setProperty("--db-banner-h", h + "px");
+        if(h > 0) document.documentElement.style.setProperty("--db-banner-h", (h + AD_LABEL_H) + "px"); // banner + 「広告」 strip
       });
       admob.addListener("bannerAdFailedToLoad", function(){
-        state.created = false; state.creating = false;
+        state.created = false; state.creating = false; syncAdLabel();
       });
     }
     var opts = {
       adId: BANNER_UNIT_ID[state.platform],
       position: "BOTTOM_CENTER",
       adSize: "ADAPTIVE_BANNER",
-      margin: 0,
+      margin: AD_LABEL_H,
       isTesting: AD_IS_TESTING
     };
     if(!state.adult) opts.npa = true;
     admob.showBanner(opts).then(function(){
       state.creating = false;
       state.created = true;
+      syncAdLabel();
       if(!state.visible) hideBanner();
     }).catch(function(){
       state.creating = false;
+      syncAdLabel();
     });
   }
   function showBanner(){
@@ -2572,8 +2611,10 @@ function bgmStopOne(id){
     if(!admob || !state.ready) return;
     if(!state.created){ ensureCreated(); return; }
     if(typeof admob.resumeBanner === "function") admob.resumeBanner().then(function(){}, function(){});
+    syncAdLabel();
   }
   function hideBanner(){
+    syncAdLabel();
     var admob = plugin();
     if(!admob || !state.ready || !state.created) return;
     admob.hideBanner().then(function(){}, function(){});
