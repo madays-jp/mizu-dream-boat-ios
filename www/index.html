@@ -2996,6 +2996,14 @@ function bgmStopOne(id){
   /* ---- Interstitial cadence on clear-exit ---- */
   var CLEARS_KEY = "dream-boat-ad-clears-v1";
   var LAST_KEY = "dream-boat-ad-last-v1";
+  /* One owed show (2026-12-18 standard): if no ad was in stock on
+     the 3rd clear, the show is carried to a later clear exit
+     instead of being lost. Capped at one, so shows never stack or
+     run back to back; the 1-minute gap and child blocking (inside
+     showInterstitialNow) are unchanged. The persisted clear count
+     itself covers first-clear-done (the first possible due is the
+     3rd clear). */
+  var DUE_KEY = "dream-boat-ad-due-v1";
   var MIN_GAP_MS = 60000;
   function getNum(k){ try{ return parseInt(localStorage.getItem(k) || "0", 10) || 0; }catch(e){ return 0; } }
   function setNum(k, v){ try{ localStorage.setItem(k, String(v)); }catch(e){} }
@@ -3004,7 +3012,7 @@ function bgmStopOne(id){
   if(goalModal){
     new MutationObserver(function(){
       var on = goalModal.classList.contains("on");
-      if(on && !wasGoal) setNum(CLEARS_KEY, getNum(CLEARS_KEY) + 1);
+      if(on && !wasGoal){ var n = getNum(CLEARS_KEY) + 1; setNum(CLEARS_KEY, n); if(n % 3 === 0) setNum(DUE_KEY, 1); }
       wasGoal = on;
     }).observe(goalModal, { attributes: true, attributeFilter: ["class"] });
   }
@@ -3013,18 +3021,20 @@ function bgmStopOne(id){
   if(titleBtn){
     titleBtn.addEventListener("click", function(ev){
       if(bypass) return;
-      var clears = getNum(CLEARS_KEY);
-      var due = clears >= 3 && clears % 3 === 0 && (Date.now() - getNum(LAST_KEY) >= MIN_GAP_MS);
+      var due = getNum(DUE_KEY) === 1 && (Date.now() - getNum(LAST_KEY) >= MIN_GAP_MS);
       if(!due) return;
       if(!(window.MizuAds && typeof window.MizuAds.showInterstitialNow === "function")) return;
       ev.preventDefault();
       ev.stopImmediatePropagation();
-      setNum(LAST_KEY, Date.now());
-      window.MizuAds.showInterstitialNow(function(){
+      // Only an ad that actually started consumes the owed show and
+      // stamps the gap; no stock / child keeps it (navigation still
+      // proceeds through the callback either way).
+      var started = window.MizuAds.showInterstitialNow(function(){
         bypass = true;
         try{ titleBtn.click(); }catch(e){}
         bypass = false;
       });
+      if(started){ setNum(LAST_KEY, Date.now()); setNum(DUE_KEY, 0); }
     }, true);
   }
 
