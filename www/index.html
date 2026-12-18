@@ -2420,7 +2420,7 @@ function bgmStopOne(id){
     if(!admob || !state.ready || state.loaded || state.loading || state.showing) return;
     state.loading = true;
     admob.prepareInterstitial({
-      adUnitId: AD_UNIT_ID[state.platform],
+      adId: AD_UNIT_ID[state.platform],
       isTesting: AD_IS_TESTING,
       npa: state.adult ? undefined : true
     }).then(function(){
@@ -2734,7 +2734,7 @@ function bgmStopOne(id){
     if(!admob || !state.ready || state.loaded || state.loading || state.showing) return;
     state.loading = true;
     admob.prepareRewardVideoAd({
-      adUnitId: REWARDED_UNIT_ID[state.platform],
+      adId: REWARDED_UNIT_ID[state.platform],
       isTesting: AD_IS_TESTING,
       npa: state.adult ? undefined : true
     }).then(function(){
@@ -2817,12 +2817,12 @@ function bgmStopOne(id){
     }
     try{
       if(typeof admob.addListener === "function"){
-        admob.addListener("rewardedAdReward", function(){ earned = true; });
-        admob.addListener("rewardedAdDismissed", function(){ finish(); });
-        admob.addListener("rewardedAdFailedToShow", function(){ finish(); });
+        admob.addListener("onRewardedVideoAdReward", function(){ earned = true; });
+        admob.addListener("onRewardedVideoAdDismissed", function(){ finish(); });
+        admob.addListener("onRewardedVideoAdFailedToShow", function(){ finish(); });
       }
     }catch(e){}
-    setTimeout(finish, 60000);
+    setTimeout(finish, 120000); /* rewarded can run 60s + end card; 60s cut the grant */
     admob.showRewardVideoAd().then(function(res){
       if(res && typeof res.amount === "number") earned = true;
       finish();
