@@ -204,7 +204,7 @@
   .series-sub{display:block;font-size:9.5px;color:#b05f1e;margin-top:3px}
   .series-note{display:none;font-size:10px;color:#8a7a5c;margin-top:6px}
   .series-corner.open .series-note{display:block}
-  body.db-banner-on #titleModal{padding-bottom:calc(var(--db-banner-h,82px) + env(safe-area-inset-bottom))}
+  body.db-banner-live #titleModal{padding-bottom:calc(var(--db-banner-h,82px) + env(safe-area-inset-bottom))}
   #dbBoostBtn{display:block;width:94%;margin:10px auto 0;padding:11px 0;font-size:15px;font-weight:bold;color:#08305a;background:#bfe8ff;border:none;border-radius:999px;box-shadow:0 4px 0 #7fb8d9;cursor:pointer}
   #dbBoostBtn[disabled]{opacity:.55;box-shadow:none}
   .card .clearArt{width:100%;border-radius:12px;margin:12px auto 0;display:block}
@@ -285,12 +285,72 @@
     #sea #seaSurface,#sea #rowingCurrent,#sea #rowingWake{display:none!important}
   }
   @media(max-width:329px){#boatBox.deep45{transform:translate(-50%,-50%) scale(.911)}}
+  /* ===== 2026-12-19 宣伝前最小直し: きゅうけい/音/指さし/小画面/海の時間 ===== */
+  #routeNext{max-width:calc(100% - 128px)}
+  #pauseBtn{position:absolute;right:8px;top:9px;z-index:5;min-height:44px;padding:6px 13px;border:1px solid #b4d9ec8f;border-radius:999px;background:rgba(8,39,69,.88);color:#effaff;font-size:14px;font-weight:800;cursor:pointer}
+  #seaTint{position:absolute;inset:0;z-index:1;pointer-events:none;background:transparent;transition:background 2s ease}
+  #sea.waveOn #routeNext{opacity:0}
+  #pauseModal{z-index:12}
+  #pauseModal .soundRow{display:flex;gap:8px;margin:12px auto 2px;width:92%}
+  #pauseModal .soundRow button{flex:1;min-height:48px;border:2px solid #7fb8d9;border-radius:14px;background:#eaf6ff;color:#08305a;font-size:15px;font-weight:800;cursor:pointer}
+  #pauseModal .soundRow button[aria-pressed="true"]{background:#d7dee8;color:#5b6a7d;border-color:#aeb9c6}
+  #pauseTitleBtn{background:#b9e5fa;box-shadow:0 4px 0 #579bbf}
+  #dbBoostNote{display:none;text-align:center;font-size:12.5px;line-height:1.45;color:#cfeeff;margin:6px 12px 0}
+  #dbBoostNote.on{display:block}
+  #dbFinger{position:fixed;z-index:11;width:56px;height:72px;pointer-events:none;filter:drop-shadow(0 3px 4px #10284766)}
+  #dbFinger[hidden]{display:none}
+  #dbFinger .dbFingerLabel{position:absolute;left:50%;bottom:calc(100% + 26px);transform:translateX(-50%);white-space:nowrap;background:#fffdf5;color:#23356e;font-size:14px;font-weight:800;padding:6px 12px;border-radius:999px;box-shadow:0 4px 10px rgba(0,0,10,.35)}
+  #dbFinger .dbRing{position:absolute;left:28px;top:8px;width:40px;height:40px;margin:-20px 0 0 -20px;border:3px solid #ff8a3d;border-radius:50%;box-shadow:0 0 0 2px #ffffffcc;animation:dbPulse 1s ease-in-out infinite}
+  @keyframes dbPulse{0%,100%{transform:scale(.86);opacity:.75}50%{transform:scale(1.08);opacity:1}}
+  @media(prefers-reduced-motion:reduce){#dbFinger .dbRing{animation:none}#seaTint{transition:none}}
+  #sub .subPart{white-space:nowrap}
+  .mate .st b{white-space:nowrap}
+  /* プレイ中バナーは場所を先に予約する（被せない）。背の低い画面では
+     アダプタ側が出さないので、この予約も付かない。 */
+  body.db-banner-live #wrap{padding-bottom:calc(var(--db-banner-h,82px) + 8px + env(safe-area-inset-bottom))}
+  body.db-banner-live #pauseModal{padding-bottom:calc(var(--db-banner-h,82px) + env(safe-area-inset-bottom))}
+  /* 背の高い画面では海だけが伸びて艇が豆粒だった。艇の箱ごと拡げるので
+     座り・オールの位置関係は変わらない（大型艇は幅が足りないので除く）。 */
+  @media(min-height:750px){#boatBox:not(.longFit):not(.deep45){transform:translate(-50%,-50%) scale(1.28)}}
+  /* iPad級: 430pxの細い柱が真ん中に立つだけだった。枠と艇と文字を一緒に広げる。 */
+  @media(min-width:700px) and (min-height:900px){
+    #wrap{max-width:640px;padding:14px 16px}
+    #boatBox:not(.longFit):not(.deep45){transform:translate(-50%,-50%) scale(1.85)}
+    #bubble{font-size:18px;padding:13px 17px}
+    #remain{font-size:32px}
+    #sub{font-size:15px}
+    #rowBtn{font-size:25px;padding:19px 0}
+    #dbBoostBtn{font-size:17px;padding:14px 0}
+    .mate{font-size:14px}
+    .mate .faceImg{height:56px}
+    #routeNext{font-size:15px}
+    #sizeTag{font-size:14px}
+    .card{width:min(80vw,480px)}
+  }
+  /* 320x568級: 下半分を締めて海の高さを守る。文字は割らずに部品ごと折る。 */
+  @media(max-height:660px){
+    #wrap{padding:6px 8px}
+    #bubble{min-height:0;padding:7px 11px;margin-top:6px;font-size:13.5px;line-height:1.4}
+    #counter{margin-top:5px}
+    #remain{font-size:20px}
+    #sub{font-size:11.5px;line-height:1.5}
+    #goalBar{margin-top:5px}
+    #rowBtn{margin-top:7px;padding:11px 0;font-size:19px}
+    #rowBtn.withFirstHint{padding-top:7px;padding-bottom:19px}
+    #dbBoostBtn{margin-top:7px;padding:8px 6px;font-size:13.5px}
+    #crew{margin-top:7px}
+    .mate{padding:4px 2px;font-size:11px;line-height:1.3}
+    .mate .faceImg{height:28px}
+    #boatBox{top:60%}
+    #routeNext{font-size:11.5px;padding:5px 8px 6px}
+    #pauseBtn{min-height:40px;padding:4px 10px;font-size:13px}
+  }
 </style>
 </head>
 <body>
 <div id="wrap">
   <div id="sea">
-    <div class="seaBg" id="seaBgA"></div><div class="seaBg" id="seaBgB"></div>
+    <div class="seaBg" id="seaBgA"></div><div class="seaBg" id="seaBgB"></div><div id="seaTint" aria-hidden="true"></div>
     <svg id="surfWave" viewBox="0 0 420 240" preserveAspectRatio="none" aria-hidden="true">
 <defs>
 <linearGradient id="waterBody" x1=".18" y1="0" x2=".62" y2="1">
@@ -361,6 +421,7 @@
     </div><aside id="routeNext" aria-label="つぎの目印"><span class="routeEyebrow" aria-hidden="true">つぎの めじるし</span><span id="routeName"></span><span id="routeDistance"></span></aside>
     <div id="routeToast" role="status" aria-live="polite"></div>
     <div id="sizeTag">ボート：1.5m</div>
+    <button type="button" id="pauseBtn" aria-label="きゅうけい（音の設定とタイトルへ戻る）">⏸ きゅうけい</button>
   </div>
 
   <div id="bubble"><b>ミズー</b>「ボートで世界一周するんだ！」</div>
@@ -484,6 +545,22 @@
     <img class="clearArt" src="art/05-family-clear.webp" alt="家族みんなでお祝い">
   </div>
 </div>
+
+<!-- きゅうけい（2026-12-19）: プレイ中から止める・音を切る・タイトルへ戻る唯一の導線 -->
+<div class="modal" id="pauseModal" role="dialog" aria-modal="true" aria-label="きゅうけい">
+  <div class="card">
+    <h2>⏸ きゅうけい中</h2>
+    <p id="pauseNote"></p>
+    <button class="btn" id="pauseResumeBtn">つづける</button>
+    <div class="soundRow">
+      <button type="button" id="bgmToggleBtn" aria-pressed="false">曲：ながれる</button>
+      <button type="button" id="seToggleBtn" aria-pressed="false">効果音：なる</button>
+    </div>
+    <button class="btn" id="pauseTitleBtn">タイトルへ戻る</button>
+    <p class="small">漕いだ距離は保存されているよ。いつでもつづきから漕げるよ。</p>
+  </div>
+</div>
+<div id="dbFinger" hidden aria-hidden="true"><span class="dbFingerLabel">ここを おしっぱなし！</span><i class="dbRing"></i><svg viewBox="0 0 56 72" width="56" height="72"><g fill="#ffd9b8" stroke="#8a5a3b" stroke-width="2.2" stroke-linejoin="round"><rect x="10" y="38" width="36" height="31" rx="12"/><rect x="21" y="5" width="14" height="42" rx="7"/><ellipse cx="12" cy="51" rx="7" ry="11" transform="rotate(-18 12 51)"/><path d="M35 42q5-3 9 0M35 52q5-3 9 0" fill="none" stroke-linecap="round"/></g><ellipse cx="28" cy="12" rx="4.4" ry="5.6" fill="#fff1e6"/></svg></div>
 
 <script>
 "use strict";
@@ -663,7 +740,13 @@ var LINES = [
   {at:50000,   html:"<b>ママ</b>「50km。お弁当、持ってきて正解だったわね」"},
   {at:100000,  html:"<b>パパ</b>「100km！ 東京からなら、もう結構なところまで来てるぞ」"},
   {at:500000,  html:"<b>お兄ちゃん</b>「東京〜大阪くらい漕いだってこと？ マジで？」"},
+  /* 2026-12-19: 艇も家族も変わらない長い区間に、家族の声だけ少し足した（進行の数字は不変） */
+  {at:250000,  html:"<b>ママ</b>「海の色、夕方になると変わるのね」<br><b>ミズー</b>「きれい！ もっと漕ごう！」"},
+  {at:750000,  html:"<b>お兄ちゃん</b>「腕、もう慣れてきた。ミズーは？」<br><b>ミズー</b>「ぼくは最初から平気だもん」"},
   {at:1000000, html:"<b>ミズー</b>「1,000km漕いだ！」<br><b>ママ</b>「すごいじゃない。……でも地球一周は40,000kmよ」"},
+  {at:2000000, html:"<b>ママ</b>「おにぎり、まだあるわよ」<br><b>お兄ちゃん</b>「何個持ってきたの……」"},
+  {at:3000000, html:"<b>ミズー</b>「星が出てきた！」<br><b>ママ</b>「夢の中の海は、夜も明るいのね」"},
+  {at:4000000, html:"<b>お兄ちゃん</b>「もうすぐパパのところだな」<br><b>ミズー</b>「パパ、待ってるかなあ」"},
   {at:5000000, html:"<b>ママ</b>「5,000km。地球の8分の1よ」"},
   {at:10000000,html:"<b>パパ</b>「10,000km、地球の4分の1！ マラソンなら237回分だ」"},
   {at:20000000,html:"<b>お兄ちゃん</b>「半分来た！ ボート250メートルだけど」<br><b>ミズー</b>「ボートはボート！」"},
@@ -676,10 +759,11 @@ function save(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify(S)); }catch(
 function load(){
   try{
     var d = JSON.parse(localStorage.getItem(SAVE_KEY) || "null");
-    if(d && typeof d.dist === "number"){
-      S.dist = d.dist;
-      S.taps = typeof d.taps === "number" ? d.taps : 0;
-      S.laps = typeof d.laps === "number" ? d.laps : 1;
+    if(d && typeof d.dist === "number" && isFinite(d.dist)){
+      /* 2026-12-19: 壊れたセーブの負距離が「-5000m」のまま表示されていた */
+      S.dist = Math.max(0, d.dist);
+      S.taps = typeof d.taps === "number" && isFinite(d.taps) ? Math.max(0, d.taps) : 0;
+      S.laps = typeof d.laps === "number" && isFinite(d.laps) ? Math.max(1, d.laps) : 1;
       S.crew = Object.prototype.toString.call(d.crew) === "[object Array]" ? d.crew : [];
       S.goalSeen = !!d.goalSeen;
       S.goalResults = d.goalResults === true && S.dist >= GOAL;
@@ -1368,9 +1452,21 @@ function render(){
   renderWind();
   remainEl.textContent = fmtRemain(S.dist);
   var perNow = rowGain(stageOf(S.dist));
-  subEl.textContent = "漕いだ距離：" + fmtM(S.dist) + " ／ 漕いだ回数：" + S.taps.toLocaleString() + " 回" +
-    " ／ 1漕ぎ +" + perNow + "m" + (crit.member ? "（会心2倍！）" : "") +
-    (S.laps > 1 ? " ／ " + S.laps + "周目" + (S.laps>=3 ? "・漕ぎ2倍" : "") : "");
+  /* 部品ごとに nowrap（2026-12-19）: 320pxで「1漕/ぎ」と語の真ん中で割れていた */
+  subEl.innerHTML = "<span class='subPart'>漕いだ距離：" + fmtM(S.dist) + "</span> ／ <span class='subPart'>漕いだ回数：" + S.taps.toLocaleString() + " 回</span>" +
+    " ／ <span class='subPart'>1漕ぎ +" + perNow + "m" + (crit.member ? "（会心2倍！）" : "") + "</span>" +
+    (S.laps > 1 ? " ／ <span class='subPart'>" + S.laps + "周目" + (S.laps>=3 ? "・漕ぎ2倍" : "") + "</span>" : "");
+  /* 海の時間（2026-12-19、見た目だけ）: 250kmごとに昼→夕方→宵→朝と光が回る。
+     艇も家族も変わらない長い区間でも、漕げば景色の時間が進む。数値・進行には不関与。 */
+  var tintEl = document.getElementById("seaTint");
+  if(tintEl){
+    var phase = Math.floor(Math.max(0, S.dist) / 250000) % 4;
+    var tint = ["transparent",
+      "linear-gradient(180deg, rgba(255,166,77,.20), rgba(255,120,60,.10) 55%, rgba(70,40,90,.12))",
+      "linear-gradient(180deg, rgba(24,36,92,.34), rgba(16,30,80,.20) 55%, rgba(10,20,60,.26))",
+      "linear-gradient(180deg, rgba(255,214,170,.16), rgba(190,225,255,.06) 55%, transparent)"][phase];
+    if(tintEl.dataset.phase !== String(phase)){ tintEl.dataset.phase = String(phase); tintEl.style.background = tint; }
+  }
   goalFill.style.width = Math.min(100, S.dist/GOAL*100) + "%";
   sizeTag.textContent = "ボート：" + st.size + "（" + st.label + "）";
   if(st.at !== lastStageAt){
@@ -1421,7 +1517,7 @@ function render(){
     var el = document.getElementById(c.id);
     var on = S.crew.indexOf(c.id) >= 0;
     el.classList.toggle("on", on);
-    el.querySelector(".st").innerHTML = on ? ("いっしょに漕いでる <b>1漕ぎ +" + c.bonus + "m</b>") : (fmtM(c.at) + "で合流");
+    el.querySelector(".st").innerHTML = on ? ("いっしょに漕ぎ中<br><b>1漕ぎ +" + c.bonus + "m</b>") : (fmtM(c.at) + "で合流");
   });
 }
 
@@ -1660,8 +1756,9 @@ function rollCrit(){
   }
 }
 
+var dbPaused = false; // きゅうけい中（2026-12-19）
 function rowOnce(){
-  if(inputLocked || goalFlow || S.dist >= GOAL) return; // 乗り換え演出中は受け付けない
+  if(dbPaused || inputLocked || goalFlow || S.dist >= GOAL) return; // 乗り換え演出中は受け付けない
   var st = stageOf(S.dist);
   var prev = S.dist;
   rollCrit(); // この漕ぎで会心が出たら、この漕ぎから2倍
@@ -1726,7 +1823,7 @@ rowBtn.addEventListener("click",function(e){if(e.detail===0 && started && !docum
 var started = false;
 var goalFlow = false;
 setInterval(function(){
-  if(started && !goalFlow && !cinemaOn && !document.hidden){
+  if(started && !dbPaused && !goalFlow && !cinemaOn && !document.hidden){
     S.playSec += 1;
     if(S.playSec % 30 === 0) save();
   }
@@ -1766,10 +1863,15 @@ function syncTitleAfterClear(){
 }
 document.getElementById("goalTitleBtn").addEventListener("click", function(){
   if(!(S.dist >= GOAL && S.goalResults)) return;
-  started = false;
-  document.getElementById("goalModal").classList.remove("on");
-  syncTitleAfterClear();
-  document.getElementById("titleModal").classList.add("on");
+  var go = function(){
+    started = false;
+    document.getElementById("goalModal").classList.remove("on");
+    syncTitleAfterClear();
+    document.getElementById("titleModal").classList.add("on");
+  };
+  /* 区切りの退出フック（広告アダプタが居るときだけ。居なければ即移動） */
+  if(typeof window.__dbBeforeTitleExit === "function") window.__dbBeforeTitleExit("goal", go);
+  else go();
 });
 document.getElementById("againBtn").addEventListener("click", function(){
   if(!(S.dist >= GOAL && S.goalResults)) return;
@@ -1897,6 +1999,94 @@ if(S.dist > 0 && S.dist < GOAL){
 }
 render();
 </script>
+<script>
+/* ===== 2026-12-19 宣伝前最小直し: きゅうけい・音OFF・初回指さし =====
+   プレイ中は「漕ぐ」とブーストしか無く、止める・音を切る・タイトルへ
+   戻る導線が一つも無かった（BGMは起動時から鳴るのに切れない）。
+   音の好みは端末に保存し、次回起動でも同じ。 */
+(function(){
+  "use strict";
+  var BGM_OFF_KEY = "dream-boat-bgm-off-v1", SE_OFF_KEY = "dream-boat-se-off-v1";
+  function getOff(k){ try{ return localStorage.getItem(k) === "1"; }catch(e){ return false; } }
+  function setOff(k, v){ try{ localStorage.setItem(k, v ? "1" : "0"); }catch(e){} }
+  window.__dbSound = {
+    bgmOff: function(){ return getOff(BGM_OFF_KEY); },
+    seOff: function(){ return getOff(SE_OFF_KEY); }
+  };
+  var pauseModal = document.getElementById("pauseModal");
+  var bgmBtn = document.getElementById("bgmToggleBtn"), seBtn = document.getElementById("seToggleBtn");
+  function refreshSoundBtns(){
+    var b = getOff(BGM_OFF_KEY), s = getOff(SE_OFF_KEY);
+    bgmBtn.textContent = b ? "曲：とまってる" : "曲：ながれる";
+    bgmBtn.setAttribute("aria-pressed", b ? "true" : "false");
+    seBtn.textContent = s ? "効果音：ならない" : "効果音：なる";
+    seBtn.setAttribute("aria-pressed", s ? "true" : "false");
+  }
+  bgmBtn.addEventListener("click", function(){
+    setOff(BGM_OFF_KEY, !getOff(BGM_OFF_KEY));
+    refreshSoundBtns();
+    if(typeof window.__dbBgmSync === "function") window.__dbBgmSync();
+  });
+  seBtn.addEventListener("click", function(){
+    setOff(SE_OFF_KEY, !getOff(SE_OFF_KEY));
+    refreshSoundBtns();
+  });
+  function openPause(){
+    if(!window.started || window.dbPaused || window.cinemaOn || window.goalFlow) return;
+    if(document.getElementById("transfer").classList.contains("on")) return;
+    window.dbPaused = true;
+    if(typeof window.stopHold === "function") window.stopHold(null, true);
+    document.getElementById("pauseNote").textContent =
+      "ここまで " + window.fmtM(window.S.dist) + " 漕いだよ。ゆっくり休んでね。";
+    refreshSoundBtns();
+    pauseModal.classList.add("on");
+    if(typeof window.save === "function") window.save();
+    /* レビューのお願いは漕ぎの最中ではなく、この自然な休憩でだけ */
+    if(typeof window.__dbReviewBreak === "function") window.__dbReviewBreak();
+  }
+  function closePause(){
+    window.dbPaused = false;
+    pauseModal.classList.remove("on");
+  }
+  document.getElementById("pauseBtn").addEventListener("click", openPause);
+  document.getElementById("pauseResumeBtn").addEventListener("click", closePause);
+  document.getElementById("pauseTitleBtn").addEventListener("click", function(){
+    var go = function(){
+      closePause();
+      window.started = false;
+      window.syncTitleAfterClear();
+      if(window.S.dist > 0 && window.S.dist < window.GOAL){
+        document.getElementById("saveNote").textContent =
+          "つづきがあるよ（" + window.fmtM(window.S.dist) + " 漕いだところ）";
+      }
+      document.getElementById("titleModal").classList.add("on");
+      if(typeof window.save === "function") window.save();
+    };
+    if(typeof window.__dbBeforeTitleExit === "function") window.__dbBeforeTitleExit("title", go);
+    else go();
+  });
+  refreshSoundBtns();
+
+  /* 初回指さし: ボタン内の1行だけだった説明に、指先が「漕ぐ！」の
+     中心に合う指を足す。8漕ぎで消える（既存ヒントと同じ条件）。
+     SVGの指先は (28,8)。アニメーションは輪だけに付け、指先は動かさない。 */
+  var finger = document.getElementById("dbFinger");
+  function syncFinger(){
+    var show = !!(window.started && !window.dbPaused && !window.cinemaOn && !window.goalFlow &&
+      window.S && window.S.laps === 1 && window.S.taps < 8 && window.S.dist < window.GOAL &&
+      !document.getElementById("titleModal").classList.contains("on") &&
+      !document.getElementById("transfer").classList.contains("on"));
+    if(!show){ finger.hidden = true; return; }
+    var r = document.getElementById("rowBtn").getBoundingClientRect();
+    finger.hidden = false;
+    finger.style.left = Math.round(r.left + r.width / 2 - 28) + "px";
+    finger.style.top = Math.round(r.top + r.height / 2 - 8) + "px";
+  }
+  setInterval(syncFinger, 250);
+  window.addEventListener("resize", syncFinger);
+  syncFinger();
+})();
+</script>
 <script src="juice.js"></script>
 <script>
 /* STORE DIFF (store build only): series corner toggle + Android
@@ -1939,7 +2129,7 @@ render();
 (function(){
   "use strict";
   if(window.Juice){
-    Juice.init({ base: "audio/" });
+    Juice.init({ base: "audio/", canPlay: function(){ return !(window.__dbSound && window.__dbSound.seOff()); } });
     Juice.pressifyAll("button", { soundExcept: "#rowBtn" });
   }
   var BGM_TRACKS = {
@@ -1955,8 +2145,11 @@ render();
     var gm = document.getElementById("goalModal");
     if(tm && tm.classList.contains("on")) return "title";
     if(gm && gm.classList.contains("on")) return "title";
-    var cin = document.getElementById("cinema");
-    if(cin && getComputedStyle(cin).display !== "none") return "title";
+    /* 2026-12-19: ここは不存在の #cinema を見ており、オープニング映画の
+       間ずっとプレイ曲が鳴っていた。実在する映画2画面と cinemaOn で判定する。 */
+    if(window.cinemaOn) return "title";
+    var op = document.getElementById("opening"), wk = document.getElementById("wakeScene");
+    if((op && op.classList.contains("on")) || (wk && wk.classList.contains("on"))) return "title";
     return "play";
   }
   async function bgmInit(){
@@ -2100,6 +2293,7 @@ function bgmStopOne(id){
   }
   function bgmSync(){
     if(document.hidden){ bgmStop(); return; }
+    if(window.__dbSound && window.__dbSound.bgmOff()){ bgmStop(); return; } // きゅうけいの「曲」OFF（保存済みの好み）
     var want = bgmWanted(), t = BGM_TRACKS[want], other = BGM_TRACKS[want === "title" ? "play" : "title"];
     if(bgmNative()){
       if(!bgm.ready || bgm.cur === want) return;
@@ -2136,6 +2330,12 @@ function bgmStopOne(id){
   var gmEl = document.getElementById("goalModal");
   if(tmEl) new MutationObserver(function(){ bgmSync(); }).observe(tmEl, { attributes: true, attributeFilter: ["class"] });
   if(gmEl) new MutationObserver(function(){ bgmSync(); }).observe(gmEl, { attributes: true, attributeFilter: ["class"] });
+  /* 映画の出入りでも曲を切り替える（2026-12-19） */
+  ["opening", "wakeScene"].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) new MutationObserver(function(){ bgmSync(); }).observe(el, { attributes: true, attributeFilter: ["class"] });
+  });
+  window.__dbBgmSync = bgmSync;
   /* Launch start: BGM from the moment the app opens (NativeAudio is
      not gesture-gated; Web falls back and pointerdown retries). */
   bgmInit();
@@ -2535,7 +2735,7 @@ function bgmStopOne(id){
   STORE DIFF (app builds only): AdMob banner for Dream Boat.
   PRODUCTION WIRING (2026-12-17): production unit IDs (see the
   interstitial block above). Placement (Mizu standard):
-  - Shown ONLY while the title modal is up (the adapter below calls
+  - Title, plus play on tall screens (2026-12-19; the adapter calls
     MizuBanner.show/hide). BOTTOM_CENTER, adaptive size; the game
     reserves the space with body.db-banner-on padding on the modal
     so the banner never covers the card or its buttons.
@@ -2574,7 +2774,11 @@ function bgmStopOne(id){
   if (document.body) document.body.appendChild(adLabel);
   else document.addEventListener('DOMContentLoaded', function () { document.body.appendChild(adLabel); });
   function syncAdLabel() {
-    adLabel.style.display = (state.visible && state.created) ? 'flex' : 'none';
+    var live = !!(state.visible && state.created);
+    adLabel.style.display = live ? 'flex' : 'none';
+    /* 2026-12-19: the layout slot is reserved only for a banner that
+       actually loaded, so a no-fill never leaves an empty strip. */
+    if(document.body) document.body.classList.toggle('db-banner-live', live);
   }
 
   function plugin(){
@@ -2718,7 +2922,7 @@ function bgmStopOne(id){
   PRODUCTION WIRING (2026-12-17): production unit IDs (see above).
   Offer (voluntary only, Mizu standard): the "tailwind boost"
   button the adapter below places under the magic panel — watch an
-  ad and the next 30 strokes count x3. Nothing is granted when the
+  ad and the next 200 strokes count x3. Nothing is granted when the
   ad is skipped, fails, or is not ready. On Web: inert.
   ================================================================ -->
 <script>
@@ -2958,12 +3162,34 @@ function bgmStopOne(id){
     setTimeout(function(){ if(clearScreenVisible()) maybePrompt(); }, PROMPT_DELAY_MS);
   }
 
+  /* 2026-12-19: お願いの場所を「世界一周の後だけ」から到達できる節目へ。
+     一周は長押し数時間で、従来は実質だれにも出なかった。ママ合流
+     （100km、家族が増えてうれしい頃）を過ぎていたら資格が付き、出すのは
+     きゅうけいを開いた自然な休憩か、ゴール結果の画面でだけ。漕ぎ・長押し・
+     演出の最中には決して割り込まない。回数上限（180日1回/365日2回）と
+     公式ダイアログのみ、は従来どおり。 */
+  var REVIEW_MILESTONE_M = 100000;
+  function milestoneReached(){
+    try{ return !!(window.S && (window.S.dist >= REVIEW_MILESTONE_M || window.S.laps > 1)); }
+    catch(e){ return false; }
+  }
+  function breakScreenVisible(){
+    var pm = document.getElementById("pauseModal");
+    return clearScreenVisible() || !!(pm && pm.classList.contains("on"));
+  }
+  window.__dbReviewBreak = function(){
+    if(!milestoneReached()) return;
+    if(state.totalClears < MIN_CLEARS){ state.totalClears = MIN_CLEARS; save(); }
+    setTimeout(function(){ if(breakScreenVisible()) maybePrompt(); }, PROMPT_DELAY_MS);
+  };
+
   var ovEl = document.getElementById("goalModal");
   if(ovEl){
     var wasShown = ovEl.classList.contains("on");
     new MutationObserver(function(){
       var nowShown = ovEl.classList.contains("on");
-      if(nowShown && !wasShown) noteClear();
+      /* 結果の再表示で回数を増やさない。資格は節目で1回だけ付く。 */
+      if(nowShown && !wasShown) window.__dbReviewBreak();
       wasShown = nowShown;
     }).observe(ovEl, { attributes: true, attributeFilter: ["class"] });
   }
@@ -2984,16 +3210,14 @@ function bgmStopOne(id){
 </script>
 <!-- ================================================================
   STORE DIFF (app builds only): Dream Boat adapter.
-  - Banner: shown only while the title modal is up; body class
-    reserves the bottom slot inside the modal so nothing is covered.
-  - Interstitial: standard cadence on the clear-exit button
-    (#goalTitleBtn) — every 3rd lifetime clear, at least 60 s
-    apart, never on the first clear. Capture-phase hook: when an
-    ad is due, the click is held, the ad shows, then the click is
-    replayed. If no ad is ready the click passes through untouched.
-  - Rewarded: "tailwind boost" button under the magic panel —
-    voluntary only; grants x3 distance for the next 30 strokes by
-    wrapping the game's rowGain(). Persisted across restarts.
+  Rewritten 2026-12-19 (pre-promotion audit: the published build's ads
+  were all dead, and even fixed, the placements could not be reached).
+  - Banner: title, plus play on tall screens, always in a reserved slot.
+  - Interstitial: every 3rd real break (300+ strokes, then rest and go
+    back to the title; the goal exit counts once per lap), 60 s gap,
+    never the first, never while rowing, children never.
+  - Rewarded: voluntary tailwind, next 200 strokes x3, spent once per
+    stroke that really landed. Persisted across restarts.
   ================================================================ -->
 <script>
 (function(){
@@ -3004,79 +3228,126 @@ function bgmStopOne(id){
   try{ platform = Cap.getPlatform(); }catch(e){}
   if(platform !== "ios" && platform !== "android") return;
 
-  /* ---- Banner follows the title modal ---- */
+  /* ---- Banner: title, plus play only where the screen is tall enough ----
+     2026-12-19. The slot is RESERVED in layout (body.db-banner-on pads
+     #wrap by the SDK-reported height + the 「広告」 strip), so the banner
+     never covers the sea, the row button or the crew cards; the sea is
+     the flexible part and simply gets shorter. On short screens
+     (< 700px, e.g. 320x568 / 360x640) the sea is already crushed, so
+     play stays banner-free there rather than squeezing the game.
+     Hidden during films, the transfer celebration and the goal. */
   var titleModal = document.getElementById("titleModal");
+  function onScreen(id){ var el = document.getElementById(id); return !!(el && el.classList.contains("on")); }
   function syncBanner(){
-    var on = !!(titleModal && titleModal.classList.contains("on"));
+    var title = onScreen("titleModal");
+    var play = !!(window.started && window.innerHeight >= 700 &&
+      !window.cinemaOn && !onScreen("opening") && !onScreen("wakeScene") &&
+      !onScreen("transfer") && !onScreen("goalModal"));
+    var on = title || play;
     document.body.classList.toggle("db-banner-on", on);
     if(window.MizuBanner){
-      if(on) window.MizuBanner.show("title");
+      if(on) window.MizuBanner.show(title ? "title" : "play");
       else window.MizuBanner.hide();
     }
   }
-  if(titleModal){
-    new MutationObserver(syncBanner).observe(titleModal, { attributes: true, attributeFilter: ["class"] });
-  }
+  ["titleModal", "opening", "wakeScene", "transfer", "goalModal", "pauseModal"].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) new MutationObserver(syncBanner).observe(el, { attributes: true, attributeFilter: ["class"] });
+  });
+  window.addEventListener("resize", syncBanner);
   syncBanner();
 
-  /* ---- Interstitial cadence on clear-exit ---- */
-  var CLEARS_KEY = "dream-boat-ad-clears-v1";
+  /* ---- Interstitial: a real break in a game with no stages ----
+     2026-12-19. This title has no clear screen to exit from: the old
+     wiring could only fire on the 3rd trip around the world (tens of
+     hours of holding), and in practice only by re-opening the goal
+     results, which counted as a fresh clear every time.
+     A "break" is now what it is for the player: they rowed a real
+     stretch (300+ strokes since the last counted break, about 40 s of
+     holding or a few minutes of tapping; strokes carry over between
+     sittings) and then chose to rest and go back to the title. The
+     goal exit counts once per lap, never again on re-display.
+     Standard conditions kept: exit moments only, never while rowing
+     or holding (the pause stops the hold first), every 3rd break,
+     at least 60 s between shows, never the first break, counts
+     persisted, one owed show if there was no stock, and children are
+     never counted or shown one (the interstitial block also blocks
+     and does not preload for them). If the player never goes back to
+     the title, no interstitial ever interrupts the rowing. */
+  var CLEARS_KEY = "dream-boat-ad-clears-v1";   // counted breaks (key kept)
   var LAST_KEY = "dream-boat-ad-last-v1";
-  /* One owed show (2026-12-18 standard): if no ad was in stock on
-     the 3rd clear, the show is carried to a later clear exit
-     instead of being lost. Capped at one, so shows never stack or
-     run back to back; the 1-minute gap and child blocking (inside
-     showInterstitialNow) are unchanged. The persisted clear count
-     itself covers first-clear-done (the first possible due is the
-     3rd clear). */
   var DUE_KEY = "dream-boat-ad-due-v1";
+  var STROKES_KEY = "dream-boat-ad-strokes-v1";
+  var GOAL_LAP_KEY = "dream-boat-ad-goal-lap-v1";
   var MIN_GAP_MS = 60000;
+  var BREAK_STROKES = 300;
   function getNum(k){ try{ return parseInt(localStorage.getItem(k) || "0", 10) || 0; }catch(e){ return 0; } }
   function setNum(k, v){ try{ localStorage.setItem(k, String(v)); }catch(e){} }
-  var goalModal = document.getElementById("goalModal");
-  var wasGoal = !!(goalModal && goalModal.classList.contains("on"));
-  if(goalModal){
-    new MutationObserver(function(){
-      var on = goalModal.classList.contains("on");
-      if(on && !wasGoal){ var n = getNum(CLEARS_KEY) + 1; setNum(CLEARS_KEY, n); if(n % 3 === 0) setNum(DUE_KEY, 1); }
-      wasGoal = on;
-    }).observe(goalModal, { attributes: true, attributeFilter: ["class"] });
+  function childPlayer(){
+    try{ return !!(window.MizuAgeGate && window.MizuAgeGate.decided() === false); }catch(e){ return false; }
   }
-  var titleBtn = document.getElementById("goalTitleBtn");
-  var bypass = false;
-  if(titleBtn){
-    titleBtn.addEventListener("click", function(ev){
-      if(bypass) return;
-      var due = getNum(DUE_KEY) === 1 && (Date.now() - getNum(LAST_KEY) >= MIN_GAP_MS);
-      if(!due) return;
-      if(!(window.MizuAds && typeof window.MizuAds.showInterstitialNow === "function")) return;
-      ev.preventDefault();
-      ev.stopImmediatePropagation();
-      // Only an ad that actually started consumes the owed show and
-      // stamps the gap; no stock / child keeps it (navigation still
-      // proceeds through the callback either way).
-      var started = window.MizuAds.showInterstitialNow(function(){
-        bypass = true;
-        try{ titleBtn.click(); }catch(e){}
-        bypass = false;
-      });
-      if(started){ setNum(LAST_KEY, Date.now()); setNum(DUE_KEY, 0); }
-    }, true);
+  function countBreak(){
+    var n = getNum(CLEARS_KEY) + 1;
+    setNum(CLEARS_KEY, n);
+    if(n % 3 === 0) setNum(DUE_KEY, 1);
+    return n;
   }
+  window.__dbBeforeTitleExit = function(kind, proceed){
+    if(childPlayer()){ proceed(); return; }
+    if(kind === "goal"){
+      var lap = (window.S && window.S.laps) || 1;
+      if(getNum(GOAL_LAP_KEY) !== lap){   // once per lap; re-display counts nothing
+        setNum(GOAL_LAP_KEY, lap);
+        setNum(STROKES_KEY, 0);
+        countBreak();
+      }
+    }else if(getNum(STROKES_KEY) >= BREAK_STROKES){
+      setNum(STROKES_KEY, 0);
+      countBreak();
+    }
+    var due = getNum(DUE_KEY) === 1 && (Date.now() - getNum(LAST_KEY) >= MIN_GAP_MS);
+    if(!due || !(window.MizuAds && typeof window.MizuAds.showInterstitialNow === "function")){
+      proceed(); return;
+    }
+    /* Only an ad that actually started consumes the owed show and stamps
+       the gap; no stock keeps it for a later break. Navigation proceeds
+       through the callback either way. */
+    var shown = window.MizuAds.showInterstitialNow(proceed);
+    if(shown){ setNum(LAST_KEY, Date.now()); setNum(DUE_KEY, 0); }
+  };
 
-  /* ---- Rewarded: tailwind boost (next 30 strokes x3) ---- */
+  /* ---- Rewarded: tailwind boost, voluntary only ----
+     2026-12-19 fixes. (1) The boost was spent inside rowGain(), which
+     render() also calls to print "1漕ぎ +Xm", so every stroke cost two
+     (30 -> 28 -> 26) and the label lied. rowGain() is pure again; the
+     spend happens once, in rowOnce(), only when a stroke really landed.
+     (2) No stock used to be complete silence; now it says so.
+     (3) The amount is written on the button. 30 strokes x3 was about
+     4 seconds of holding for a ~30 s video -- worth less than the ad.
+     200 strokes x3 saves about 400 strokes (roughly a minute of
+     holding) and lasts under half a minute of rowing: worth choosing,
+     without reordering the voyage or touching the base pace, which is
+     still the user's call. One constant to change if they decide. */
   var BOOST_KEY = "dream-boat-boost-left-v1";
+  var BOOST_STROKES = 200;
   var boostLeft = getNum(BOOST_KEY);
   var magicPanel = document.getElementById("magicPanel");
   var boostBtn = document.createElement("button");
   boostBtn.type = "button";
   boostBtn.id = "dbBoostBtn";
+  var boostNote = document.createElement("p");
+  boostNote.id = "dbBoostNote";
+  boostNote.setAttribute("aria-live", "polite");
+  function sayBoost(msg){
+    boostNote.textContent = msg || "";
+    boostNote.classList.toggle("on", !!msg);
+  }
   function refreshBoostBtn(){
     if(boostLeft > 0){
       boostBtn.textContent = "🌬 追い風中！ あと" + boostLeft + "漕ぎ ×3";
       boostBtn.disabled = true;
     }else{
-      boostBtn.textContent = "🌬 追い風ブースト ×3（広告）";
+      boostBtn.textContent = "🌬 広告動画を見て 次の" + BOOST_STROKES + "漕ぎ×3";
       boostBtn.disabled = false;
     }
   }
@@ -3085,28 +3356,44 @@ function bgmStopOne(id){
     var origRowGain = window.rowGain;
     window.rowGain = function(st){
       var g = origRowGain(st);
-      if(boostLeft > 0){
-        boostLeft--;
-        setNum(BOOST_KEY, boostLeft);
-        refreshBoostBtn();
-        return g * 3;
+      return boostLeft > 0 ? g * 3 : g;   // pure: display calls spend nothing
+    };
+  }
+  if(typeof window.rowOnce === "function"){
+    var origRowOnce = window.rowOnce;
+    window.rowOnce = function(){
+      var tapsBefore = window.S ? window.S.taps : 0;
+      var r = origRowOnce.apply(this, arguments);
+      if(window.S && window.S.taps > tapsBefore){
+        setNum(STROKES_KEY, getNum(STROKES_KEY) + (window.S.taps - tapsBefore));
+        if(boostLeft > 0){
+          boostLeft--;
+          setNum(BOOST_KEY, boostLeft);
+          refreshBoostBtn();
+          if(typeof window.render === "function") window.render();
+        }
       }
-      return g;
+      return r;
     };
   }
   boostBtn.addEventListener("click", function(){
     if(boostLeft > 0) return;
+    var ok = false;
     if(window.MizuRewarded && typeof window.MizuRewarded.show === "function"){
-      window.MizuRewarded.show(function(){
-        boostLeft += 30;
+      ok = window.MizuRewarded.show(function(){
+        boostLeft += BOOST_STROKES;
         setNum(BOOST_KEY, boostLeft);
+        sayBoost("");
         refreshBoostBtn();
+        if(typeof window.render === "function") window.render();
         if(window.Juice){ Juice.play("sparkle"); Juice.vibrate("success"); }
       });
     }
+    if(!ok) sayBoost("いま広告動画が用意できていないよ。少し漕いでから、もう一度ためしてね。");
   });
   if(magicPanel && magicPanel.parentNode){
     magicPanel.parentNode.insertBefore(boostBtn, magicPanel.nextSibling);
+    boostBtn.parentNode.insertBefore(boostNote, boostBtn.nextSibling);
   }
   refreshBoostBtn();
 })();
@@ -3125,7 +3412,7 @@ function bgmStopOne(id){
 /* the modal reserves the banner in its padding, but the card capped at
    92dvh could still extend under the banner on short screens, hiding the
    cross-promo corner (and now the privacy link) at 320x568 */
-body.db-banner-on #titleModal .card{max-height:100%;box-sizing:border-box}
+body.db-banner-live #titleModal .card{max-height:100%;box-sizing:border-box}
 @media (max-height:720px){
   #titleModal .card{padding:16px 18px}
   #titleModal .ttlArt{width:auto;max-width:86%;max-height:18dvh}
