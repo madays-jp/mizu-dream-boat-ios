@@ -2033,6 +2033,10 @@ render();
   });
   function openPause(){
     if(!window.started || window.dbPaused || window.cinemaOn || window.goalFlow) return;
+    /* 2026-12-20 ミーナ最終確認: 合流カットイン（pointer-events:none の
+       880ms）は transfer がまだ出ておらず、きゅうけいが開いて乗り換え
+       演出と重なった。入力ロック中は全部きゅうけい不可。 */
+    if(window.inputLocked) return;
     if(document.getElementById("transfer").classList.contains("on")) return;
     window.dbPaused = true;
     if(typeof window.stopHold === "function") window.stopHold(null, true);
@@ -2049,7 +2053,12 @@ render();
     pauseModal.classList.remove("on");
   }
   document.getElementById("pauseBtn").addEventListener("click", openPause);
-  document.getElementById("pauseResumeBtn").addEventListener("click", closePause);
+  document.getElementById("pauseResumeBtn").addEventListener("click", function(){
+    /* Astra 2026-12-20: 広告待機中に「続ける」で抜けると、広告処理が
+       返ったとき前のタイトル遷移が割り込む。待機中は動かさない。 */
+    if(typeof window.__dbTitleExitPending === "function" && window.__dbTitleExitPending()) return;
+    closePause();
+  });
   document.getElementById("pauseTitleBtn").addEventListener("click", function(){
     var go = function(){
       closePause();
@@ -2686,37 +2695,56 @@ function bgmStopOne(id){
       begin();
     }
   }
-  function showInterstitialNow(onDone){
+  function showInterstitialNow(onDone, onShown){
     var doneCalled = false;
     function done(){ if(!doneCalled){ doneCalled = true; if(typeof onDone === "function") onDone(); } }
     var admob = plugin();
     if(interstitialBlocked()){ done(); return false; } // child/unconfirmed: exits are never intercepted
-    if(!admob || !state.ready || state.showing){ done(); return false; }
+    if(!admob || state.showing){ done(); return false; }
+    /* Mina final check 2026-12-20: a failed SDK initialize (offline
+       launch) was never retried, so interstitials stayed dead for the
+       whole session. Each exit retries init / preload. */
+    if(!state.ready){ init(); done(); return false; }
     if(!state.loaded){ load(); done(); return false; }
     state.showing = true;
-    var released = false;
-    var release = function(){
-      if(released) return;
-      released = true;
+    /* Mina final check 2026-12-20: explicit failure and unknown are
+       different. The owed show used to be consumed the moment the
+       attempt started, so FailedToShow / a rejected or throwing
+       show spent the due flag and the 60 s clock on an ad nobody
+       saw. Now onShown (consume) fires only on Showed/Dismissed,
+       or on the original 15 s watchdog -- no event at all means
+       "may have shown", and the original player-safe handling
+       (consume, never a second ad right after) is kept. The 15 s
+       watchdog is also the Dismissed-missing insurance: navigation
+       is never stuck. Settled attempts ignore every late event. */
+    var settled = false, showed = false;
+    var markShown = function(){
+      if(showed) return;
+      showed = true;
+      if(typeof onShown === "function"){ try{ onShown(); }catch(e){} }
+    };
+    var settle = function(consume){
+      if(settled) return;
+      settled = true;
+      if(consume) markShown();
       state.showing = false;
       state.loaded = false;
-      state.lastShownAt = Date.now();
-      state.shownCount++;
+      if(showed){ state.lastShownAt = Date.now(); state.shownCount++; }
       load();
       done();
     };
-    var sub = null, subFail = null;
     try{
       if(typeof admob.addListener === "function"){
-        var p1 = admob.addListener("interstitialAdDismissed", function(){ release(); });
-        if(p1 && typeof p1.then === "function") p1.then(function(h){ sub = h; });
-        var p2 = admob.addListener("interstitialAdFailedToShow", function(){ release(); });
-        if(p2 && typeof p2.then === "function") p2.then(function(h){ subFail = h; });
+        admob.addListener("interstitialAdShowed", function(){ if(!settled) markShown(); });
+        admob.addListener("interstitialAdDismissed", function(){ settle(true); });
+        admob.addListener("interstitialAdFailedToShow", function(){ settle(showed); });
       }
     }catch(e){}
-    setTimeout(release, 15000);
-    admob.showInterstitial().then(function(){
-    }).catch(function(){ release(); });
+    setTimeout(function(){ settle(true); }, 15000);
+    try{
+      var pr = admob.showInterstitial();
+      if(pr && typeof pr.catch === "function") pr.catch(function(){ settle(showed); });
+    }catch(e){ settle(showed); }
     return true;
   }
   window.MizuAds = {
@@ -2936,7 +2964,7 @@ function bgmStopOne(id){
   var state = {
     platform: null, native: false, ready: false, preparing: false,
     loaded: false, loading: false, showing: false,
-    ageDecided: false, adult: true, earnedCount: 0
+    ageDecided: false, adult: true, earnedCount: 0, attempt: 0
   };
   var pendingReward = null;
   function plugin(){
@@ -3025,38 +3053,58 @@ function bgmStopOne(id){
   }
   function show(onReward){
     var admob = plugin();
-    if(!admob || !state.ready || state.showing) return false;
+    if(!admob || state.showing) return false;
+    if(!state.ready){ init(); return false; } // Mina 2026-12-20: failed init retried, not dead for the session
     if(!state.loaded){ load(); refreshPanel(); return false; }
     state.showing = true;
-    pendingReward = (typeof onReward === "function") ? onReward : null;
+    /* Mina final check 2026-12-20: a reward that arrives AFTER
+       Dismissed (event order / the show promise resolving late)
+       used to be dropped -- the player watched the video and got
+       nothing. The latest attempt may still grant, exactly once;
+       listeners of older attempts are inert, so a new ad can never
+       re-grant an old one. */
+    var attempt = ++state.attempt;
+    var cb = (typeof onReward === "function") ? onReward : null;
+    pendingReward = cb;
     var earned = false;
     var finished = false;
+    var granted = false;
+    function grant(){
+      if(granted || !earned) return;
+      granted = true;
+      state.earnedCount++;
+      if(cb){ try{ cb(); }catch(e){} }
+    }
+    function earn(){
+      if(attempt !== state.attempt) return;
+      earned = true;
+      if(finished) grant();
+    }
     function finish(){
-      if(finished) return;
+      if(finished || attempt !== state.attempt) return;
       finished = true;
       state.showing = false;
       state.loaded = false;
-      var cb = pendingReward;
       pendingReward = null;
-      if(earned){
-        state.earnedCount++;
-        if(cb){ try{ cb(); }catch(e){} }
-      }
+      grant();
       load();
       refreshPanel();
     }
     try{
       if(typeof admob.addListener === "function"){
-        admob.addListener("onRewardedVideoAdReward", function(){ earned = true; });
+        admob.addListener("onRewardedVideoAdReward", function(){ earn(); });
         admob.addListener("onRewardedVideoAdDismissed", function(){ finish(); });
         admob.addListener("onRewardedVideoAdFailedToShow", function(){ finish(); });
       }
     }catch(e){}
     setTimeout(finish, 120000); /* rewarded can run 60s + end card; 60s cut the grant */
-    admob.showRewardVideoAd().then(function(res){
-      if(res && typeof res.amount === "number") earned = true;
-      finish();
-    }).catch(function(){ finish(); });
+    try{
+      var pr = admob.showRewardVideoAd();
+      if(pr && typeof pr.then === "function") pr.then(function(res){
+        if(res && typeof res.amount === "number") earn();
+        finish();
+      }).catch(function(){ finish(); });
+    }catch(e){ finish(); }
     return true;
   }
   window.MizuRewarded = {
@@ -3174,6 +3222,9 @@ function bgmStopOne(id){
     catch(e){ return false; }
   }
   function breakScreenVisible(){
+    /* Mina 2026-12-20: the 1.5 s timer used to request the review
+       under a pending interstitial (pause modal still on). */
+    if(typeof window.__dbTitleExitPending === "function" && window.__dbTitleExitPending()) return false;
     var pm = document.getElementById("pauseModal");
     return clearScreenVisible() || !!(pm && pm.classList.contains("on"));
   }
@@ -3292,7 +3343,14 @@ function bgmStopOne(id){
     if(n % 3 === 0) setNum(DUE_KEY, 1);
     return n;
   }
+  /* Astra 2026-12-20: while the interstitial is pending, tapping
+     "title" again navigated at once and the ad callback then ran
+     the old navigation a second time (into whatever voyage had
+     started since). One exit at a time; resume is blocked too. */
+  var titleExitPending = false;
+  window.__dbTitleExitPending = function(){ return titleExitPending; };
   window.__dbBeforeTitleExit = function(kind, proceed){
+    if(titleExitPending) return;
     if(childPlayer()){ proceed(); return; }
     if(kind === "goal"){
       var lap = (window.S && window.S.laps) || 1;
@@ -3309,11 +3367,25 @@ function bgmStopOne(id){
     if(!due || !(window.MizuAds && typeof window.MizuAds.showInterstitialNow === "function")){
       proceed(); return;
     }
-    /* Only an ad that actually started consumes the owed show and stamps
-       the gap; no stock keeps it for a later break. Navigation proceeds
-       through the callback either way. */
-    var shown = window.MizuAds.showInterstitialNow(proceed);
-    if(shown){ setNum(LAST_KEY, Date.now()); setNum(DUE_KEY, 0); }
+    /* Only an ad that actually showed (or the unknown 15 s watchdog,
+       player-safe) consumes the owed show and stamps the gap --
+       showInterstitialNow reports that through onShown, never at
+       attempt start (Mina 2026-12-20). No stock / explicit failure
+       keeps it for a later break. Navigation proceeds through the
+       callback exactly once either way. */
+    titleExitPending = true;
+    var finished = false;
+    var done = function(){
+      if(finished) return;
+      finished = true;
+      titleExitPending = false;
+      proceed();
+    };
+    try{
+      window.MizuAds.showInterstitialNow(done, function(){
+        setNum(LAST_KEY, Date.now()); setNum(DUE_KEY, 0);
+      });
+    }catch(e){ done(); }
   };
 
   /* ---- Rewarded: tailwind boost, voluntary only ----
@@ -3378,6 +3450,11 @@ function bgmStopOne(id){
   }
   boostBtn.addEventListener("click", function(){
     if(boostLeft > 0) return;
+    /* Mina 2026-12-20: voluntary means while actually rowing. The
+       button stayed tappable under the goal mist (pointer-events:
+       none), during join/transfer and on the title, starting a
+       rewarded video over the ending. */
+    if(!window.started || window.inputLocked || window.goalFlow || window.cinemaOn || window.dbPaused) return;
     var ok = false;
     if(window.MizuRewarded && typeof window.MizuRewarded.show === "function"){
       ok = window.MizuRewarded.show(function(){
