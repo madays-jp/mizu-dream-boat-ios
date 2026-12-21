@@ -1900,6 +1900,21 @@ var ENDING_SHOTS = [
   {image:"01-bedtime",room:true,patch:true,dawnOnly:true,chapter:"02  ／  ゆめのあと",line:"枕元には、いつもの小さなボート。<br><b>ミズー</b>「あれ……ゆめだったの？」",ms:5800},
   {image:"05-family-clear",chapter:"03  ／  世界一周",line:"<b>ミズー</b>「でも、こいだことは忘れないよ！」",ms:7200,wash:true}
 ];
+/* 2026-12-21: a finger held on the ending film while its last shot timed
+   out had its release synthesized click press the unseen タイトルへ on the
+   goal results that appeared under it (320px real CDP touch). The opening
+   film revealing the play buttons is the same shape. Clicks whose press
+   began before the film finished are ignored, captured here before the
+   ad layer so a stale goal exit never counts; keyboard (detail 0),
+   the click that itself skips/advances the film, and fresh taps pass. */
+var filmLastDownAt = 0, filmFinishedAt = 0;
+document.addEventListener("pointerdown", function(){ filmLastDownAt = Date.now(); }, true);
+document.addEventListener("click", function(e){
+  if(e.detail > 0 && filmFinishedAt && filmLastDownAt < filmFinishedAt &&
+     e.target && e.target.closest && e.target.closest("button,a")){
+    e.preventDefault(); e.stopImmediatePropagation();
+  }
+}, true);
 function playFilm(scene, shots, done){
   var photo=scene.querySelector("img"), bg=scene.querySelector(".filmBackdrop");
   var chapter=scene.querySelector(".filmChapter"), copy=scene.querySelector(".filmCopy"), wash=scene.querySelector(".filmWash");
@@ -1919,6 +1934,7 @@ function playFilm(scene, shots, done){
     wash.classList.remove("lit");
     inputLocked=incomingLock;
     cinemaOn=false;
+    filmFinishedAt=Date.now();
     done();
     startCalmSea();
   }
