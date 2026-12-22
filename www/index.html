@@ -755,10 +755,17 @@ var LINES = [
 ];
 
 var S = {dist:0, taps:0, laps:1, lineIdx:0, crew:[], goalSeen:false, goalResults:false, playSec:0, windUntil:0, windReadyAt:0, magicKind:"wind"};
-function save(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify(S)); }catch(e){} }
+var voyageReadFailed = false;
+function save(){
+  if(voyageReadFailed) return;
+  try{ localStorage.setItem(SAVE_KEY, JSON.stringify(S)); }catch(e){}
+}
 function load(){
+  var raw;
+  try{ raw = localStorage.getItem(SAVE_KEY); }
+  catch(e){ voyageReadFailed = true; return; }
   try{
-    var d = JSON.parse(localStorage.getItem(SAVE_KEY) || "null");
+    var d = JSON.parse(raw || "null");
     if(d && typeof d.dist === "number" && isFinite(d.dist)){
       /* 2026-12-19: 壊れたセーブの負距離が「-5000m」のまま表示されていた */
       S.dist = Math.max(0, d.dist);
@@ -1856,6 +1863,11 @@ function syncTitleAfterClear(){
   var finish = S.dist >= GOAL;
   var start = document.getElementById("startBtn");
   var replay = document.getElementById("againBtn");
+  if(voyageReadFailed){
+    start.textContent = "もう一度読み込む";
+    document.getElementById("saveNote").textContent = "記録を読み込めませんでした。";
+    return;
+  }
   start.textContent = finish ? (S.goalResults ? "クリア結果を見る" : "エンディングのつづき") : "出発する！";
   replay.hidden = !(finish && S.goalResults);
   replay.textContent = (S.laps>=2 ? "さらに強くてニューゲーム（" : "強くてニューゲーム（") + (S.laps + 1) + "周目）";
@@ -1973,6 +1985,7 @@ function playFilm(scene, shots, done){
 function playOpening(done){playFilm(opening,OPENING_SHOTS,done);}
 
 document.getElementById("startBtn").addEventListener("click", function(){
+  if(voyageReadFailed){ location.reload(); return; }
   document.getElementById("titleModal").classList.remove("on");
   started = true;
   startCalmSea();
